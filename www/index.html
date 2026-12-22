@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الآلة الحاسبة العلمية المبرمجة</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for Arabic UI & JetBrains Mono for Math -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #000000;
+      --glass-bg: rgba(28, 28, 30, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --ios-orange: #ff9f0a;
+      --ios-orange-light: #ffb340;
+      --ios-blue: #0a84ff;
+      --ios-indigo: #5e5ce6;
+      --ios-teal: #64d2ff;
+      --neon-cyan: #64d2ff;
+      --neon-purple: #bf5af2;
+      --neon-pink: #ff375f;
+      --neon-lime: #30d158;
+      --neon-amber: #ff9f0a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Cairo', sans-serif;
+      background-color: var(--bg-deep);
+      background-image: radial-gradient(circle at 50% 0%, #1c1c2e 0%, #050507 65%, #000000 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .font-math {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'JetBrains Mono', monospace;
+    }
+
+    /* Animated iOS 26 Liquid Glass Ambient Orbs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.42;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 580px;
+      max-height: 580px;
+      background: radial-gradient(circle, #0a84ff, #5e5ce6);
+      top: -14%;
+      left: -12%;
+    }
+
+    .orb-2 {
+      width: 50vw;
+      height: 50vw;
+      max-width: 600px;
+      max-height: 600px;
+      background: radial-gradient(circle, #ff9f0a, #ff375f);
+      bottom: -18%;
+      right: -12%;
+      opacity: 0.28;
+      animation-delay: -7s;
+      animation-duration: 26s;
+    }
+
+    .orb-3 {
+      width: 34vw;
+      height: 34vw;
+      max-width: 420px;
+      max-height: 420px;
+      background: radial-gradient(circle, #64d2ff, #30d158);
+      top: 42%;
+      left: 52%;
+      animation-delay: -13s;
+      animation-duration: 28s;
+      opacity: 0.2;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.06); }
+      100% { transform: translate(-25px, 35px) scale(0.96); }
+    }
+
+    /* Subtle iOS Mesh Texture */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* iOS 26 Liquid Glass Panel */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(28, 28, 30, 0.62) 45%, rgba(18, 18, 20, 0.78) 100%);
+      backdrop-filter: blur(44px) saturate(190%);
+      -webkit-backdrop-filter: blur(44px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.38);
+      border-left: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Display Screen - iOS 26 Seamless Liquid Area */
+    .calc-display {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.32) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px !important;
+      box-shadow:
+        inset 0 2px 14px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Tactile iOS 26 Liquid Glass Pill / Circular Buttons */
+    .calc-btn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease, filter 0.2s ease;
+      user-select: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.25);
+    }
+
+    .calc-btn:hover {
+      transform: translateY(-1px) scale(1.03);
+      filter: brightness(1.12);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .calc-btn:active {
+      transform: scale(0.92);
+      filter: brightness(1.22);
+    }
+
+    /* Number Keys - Classic iOS Translucent Graphite */
+    .btn-num {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(118, 118, 128, 0.28));
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 500;
+    }
+    .btn-num:hover {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.26), rgba(142, 142, 147, 0.38));
+    }
+
+    /* Scientific Keys - Deep Liquid Smoke */
+    .btn-sci {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(44, 44, 46, 0.55));
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.85rem;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .btn-sci:hover {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(72, 72, 74, 0.65));
+      color: #ffffff;
+    }
+
+    /* Operator Keys - Iconic iOS Amber Liquid Glass */
+    .btn-op {
+      background: linear-gradient(160deg, rgba(255, 179, 64, 0.92), rgba(255, 149, 0, 0.88));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.38);
+      font-size: 1.38rem;
+      font-weight: 600;
+      box-shadow:
+        0 8px 18px rgba(255, 159, 10, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+    .btn-op:hover {
+      background: linear-gradient(160deg, rgba(255, 195, 95, 0.96), rgba(255, 159, 10, 0.94));
+      box-shadow: 0 10px 22px rgba(255, 159, 10, 0.45);
+    }
+
+    /* Equals Key - Luminous iOS 26 Orange Liquid Pill */
+    .btn-eq {
+      background: linear-gradient(135deg, #ffb340 0%, #ff9f0a 55%, #ff7a00 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      box-shadow:
+        0 10px 24px rgba(255, 159, 10, 0.42),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+    }
+    .btn-eq:hover {
+      box-shadow: 0 12px 28px rgba(255, 159, 10, 0.62);
+      filter: brightness(1.08);
+    }
+
+    /* Clear / Delete Keys - iOS Light Frosted Glass */
+    .btn-danger {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.38), rgba(174, 174, 178, 0.32));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-danger:hover {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(199, 199, 204, 0.4));
+    }
+
+    /* Ripple Effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: rippleAnim 0.55s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Dramatic Secret Morph / Warp Animation */
+    .warp-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(0, 242, 254, 0.35), rgba(168, 85, 247, 0.45), #070913);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .warp-overlay.active {
+      animation: warpFlash 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes warpFlash {
+      0% { opacity: 0; transform: scale(0.8); filter: blur(0px); }
+      35% { opacity: 1; transform: scale(1.05); filter: blur(2px); }
+      65% { opacity: 0.95; transform: scale(1); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(1.18); }
+    }
+
+    .warp-ring {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--neon-cyan);
+      box-shadow: 0 0 40px var(--neon-cyan), inset 0 0 30px var(--neon-purple);
+      animation: ringExpand 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(0.2); opacity: 1; }
+      100% { transform: scale(16); opacity: 0; }
+    }
+
+    .mode-transition-out {
+      animation: modeOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .mode-transition-in {
+      animation: modeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modeOut {
+      0% { opacity: 1; transform: scale(1) rotateY(0deg); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(0.88) rotateY(22deg); filter: blur(10px); }
+    }
+
+    @keyframes modeIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(20px); filter: blur(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 242, 254, 0.35);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 242, 254, 0.6);
+    }
+
+    /* Graph Canvas */
+    #graphCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #graphCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* ==================== HORROR / HAUNTED GLITCH THEME ==================== */
+    #horrorCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    body.horror-mode #horrorCanvas {
+      opacity: 1;
+    }
+
+    body.horror-mode {
+      --bg-deep: #030000;
+      --glass-bg: rgba(18, 2, 4, 0.86);
+      --glass-border: rgba(220, 38, 38, 0.45);
+      background-color: #030000;
+      color: #fee2e2;
+      animation: horrorFlicker 6s infinite;
+    }
+
+    body.horror-mode .bg-orbs,
+    body.horror-mode .bg-grid {
+      opacity: 0.08;
+      filter: hue-rotate(150deg) saturate(3) brightness(0.4);
+    }
+
+    /* Creeping dark vignette + red glow */
+    .horror-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, transparent 35%, rgba(127, 29, 29, 0.45) 75%, rgba(0, 0, 0, 0.96) 100%);
+      transition: opacity 0.8s ease;
+    }
+    body.horror-mode .horror-vignette {
+      opacity: 1;
+    }
+
+    /* VHS Scanlines */
+    .horror-scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.25) 0px,
+        rgba(0, 0, 0, 0.25) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      transition: opacity 0.5s ease;
+    }
+    body.horror-mode .horror-scanlines {
+      opacity: 0.65;
+    }
+
+    body.horror-mode .glass-panel {
+      background: rgba(15, 1, 3, 0.85);
+      border-color: rgba(220, 38, 38, 0.55);
+      box-shadow:
+        0 0 50px rgba(220, 38, 38, 0.32),
+        inset 0 0 25px rgba(153, 27, 27, 0.35),
+        0 25px 60px rgba(0, 0, 0, 0.95);
+    }
+
+    body.horror-mode .calc-display {
+      background: rgba(10, 0, 2, 0.92);
+      border-color: rgba(239, 68, 68, 0.6);
+      box-shadow: inset 0 0 25px rgba(220, 38, 38, 0.35), 0 0 18px rgba(220, 38, 38, 0.28);
+    }
+
+    body.horror-mode #calcInput {
+      color: #fca5a5;
+      text-shadow: 2px 0 0 rgba(255, 0, 0, 0.7), -2px 0 0 rgba(0, 255, 255, 0.35);
+      font-family: 'Creepster', 'JetBrains Mono', monospace;
+      letter-spacing: 2px;
+    }
+
+    body.horror-mode #liveResult {
+      color: #ff2a2a !important;
+      font-weight: 800;
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.85), 1px 0 0 rgba(255, 255, 255, 0.2);
+      animation: glitchText 2.4s infinite;
+    }
+
+    body.horror-mode .calc-btn {
+      border-color: rgba(220, 38, 38, 0.28);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(239, 68, 68, 0.18);
+    }
+
+    body.horror-mode .btn-num {
+      background: rgba(28, 6, 8, 0.85);
+      color: #fecaca;
+    }
+    body.horror-mode .btn-num:hover {
+      background: rgba(127, 29, 29, 0.55);
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.5);
+    }
+
+    body.horror-mode .btn-sci {
+      background: rgba(20, 2, 4, 0.88);
+      color: #f87171;
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    body.horror-mode .btn-op {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.65), rgba(69, 10, 10, 0.85));
+      color: #fee2e2;
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    body.horror-mode .btn-eq {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #450a0a 100%);
+      color: #fff;
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.75);
+      text-shadow: 0 0 8px #000;
+    }
+
+    body.horror-mode h1 {
+      background: linear-gradient(to left, #ff2a2a, #991b1b, #fca5a5) !important;
+      -webkit-background-clip: text !important;
+      text-shadow: 0 0 14px rgba(220, 38, 38, 0.75);
+      animation: glitchText 3s infinite;
+    }
+
+    @keyframes horrorFlicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% { filter: brightness(1) contrast(1); }
+      20%, 24%, 55% { filter: brightness(0.78) contrast(1.25); }
+      21% { filter: brightness(1.25) contrast(1.35) saturate(1.8); }
+    }
+
+    @keyframes glitchText {
+      0%, 92%, 100% { transform: translate(0); opacity: 1; }
+      93% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; }
+      95% { transform: translate(2px, -1px); text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; }
+      97% { transform: translate(-1px, 0); opacity: 0.85; }
+    }
+
+    .horror-shake {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes screenShake {
+      10%, 90% { transform: translate3d(-4px, 2px, 0) rotate(-0.4deg); }
+      20%, 80% { transform: translate3d(5px, -3px, 0) rotate(0.5deg); }
+      30%, 50%, 70% { transform: translate3d(-7px, 4px, 0) rotate(-0.6deg); }
+      40%, 60% { transform: translate3d(7px, -4px, 0) rotate(0.6deg); }
+    }
+
+    .horror-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      background: rgba(185, 28, 28, 0.55);
+      opacity: 0;
+    }
+    .horror-flash.active {
+      animation: bloodFlash 0.5s ease-out forwards;
+    }
+    @keyframes bloodFlash {
+      0% { opacity: 0.9; }
+      35% { opacity: 0.35; }
+      55% { opacity: 0.7; }
+      100% { opacity: 0; }
+    }
+
+    /* Hidden subtle escape button in corner (only visible in horror mode) */
+    #escapeHorrorBtn {
+      display: none;
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      z-index: 40;
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(20, 0, 0, 0.65);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      color: rgba(254, 202, 202, 0.35);
+      transition: all 0.25s ease;
+    }
+    #escapeHorrorBtn:hover {
+      color: #fff;
+      border-color: rgba(239, 68, 68, 0.8);
+      background: rgba(127, 29, 29, 0.75);
+    }
+    body.horror-mode #escapeHorrorBtn {
+      display: block;
+      animation: horrorFlicker 4s infinite;
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 md:p-6">
+
+  <!-- Background Animated Atmosphere -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- Horror Background Canvas & Overlays -->
+  <canvas id="horrorCanvas"></canvas>
+  <div class="horror-vignette"></div>
+  <div class="horror-scanlines"></div>
+  <div id="horrorFlash" class="horror-flash"></div>
+  <button id="escapeHorrorBtn" title="اضغط AC ثلاث مرات أو اكتب 2010 ثم =">تطهير النظام</button>
+
+  <!-- Warp Effect Overlay (Triggered on transformation) -->
+  <div id="warpOverlay" class="warp-overlay hidden">
+    <div class="warp-ring"></div>
+  </div>
+
+  <!-- Toast Message Box (Replaces alert) -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl glass-panel border border-cyan-400/40 text-cyan-200 text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-[-10px]"></div>
+
+  <!-- ==================== 1. CALCULATOR MODE ==================== -->
+  <main id="calculatorView" class="relative z-10 w-full max-w-md glass-panel rounded-3xl p-4 sm:p-5 transition-all">
+    <!-- Header Bar -->
+    <header class="flex items-center justify-between mb-3 gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold bg-gradient-to-l from-cyan-300 via-sky-200 to-purple-300 bg-clip-text text-transparent leading-tight">
+            الحاسبة العلمية المبرمجة
+          </h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span id="angleBadge" class="text-[10px] font-math font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">DEG</span>
+            <span id="memBadge" class="text-[10px] font-math font-bold px-1.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-400/30">PRO</span>
+            <span id="secretHintDot" title="النظام جاهز" class="w-2 h-2 rounded-full bg-emerald-400/80 shadow-[0_0_8px_#34d399]"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-1.5">
+        <button id="soundToggle" title="تشغيل/إيقاف الصوت" class="p-2 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-white/10 text-cyan-300 transition active:scale-95">
+          <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+          <svg id="soundIconOff" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+          </svg>
+        </button>
+        <button id="historyBtn" title="السجل" class="p-2 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-white/10 text-pink-300 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </button>
+        <button id="programBtn" class="px-2.5 py-2 rounded-xl bg-gradient-to-l from-purple-600/40 to-cyan-500/30 hover:from-purple-500/60 hover:to-cyan-400/50 border border-purple-400/40 text-white text-xs font-bold flex items-center gap-1 transition active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+          <span>البرمجة</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Display Screen -->
+    <section class="calc-display rounded-2xl p-3.5 sm:p-4 mb-3.5 flex flex-col justify-between min-h-[116px] transition-all duration-300" dir="ltr">
+      <!-- Standard Calculator Display Content -->
+      <div id="calcDisplayInner" class="flex flex-col justify-between h-full">
+        <div class="flex items-center justify-between text-xs text-slate-400 font-math min-h-[20px]">
+          <span id="prevExpression" class="truncate opacity-80"></span>
+          <span id="ansPreview" class="text-cyan-400/80 shrink-0 ml-2">Ans = 0</span>
+        </div>
+        <div class="w-full overflow-x-auto no-scrollbar mt-1">
+          <input
+            id="calcInput"
+            type="text"
+            readonly
+            value=""
+            placeholder="0"
+            class="w-full bg-transparent text-right font-math text-3xl sm:text-4xl font-bold text-white tracking-wide outline-none placeholder-slate-600"
+          />
+        </div>
+        <div id="liveResult" class="text-right font-math text-sm text-cyan-300/90 min-h-[20px] mt-1 font-semibold"></div>
+      </div>
+
+      <!-- Secret Embedded YouTube Display (Triggered by 110 =) -->
+      <div id="ytDisplayInner" class="hidden flex-col gap-2 w-full" dir="rtl">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_#ef4444]"></span>
+            <span class="text-xs font-bold text-red-400">يوتيوب السري داخل الشاشة</span>
+          </div>
+          <button id="closeYtBtn" class="px-2 py-0.5 rounded-lg bg-red-500/20 hover:bg-red-500/40 border border-red-500/40 text-red-200 text-[11px] font-bold transition">
+            إغلاق ✕
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5" dir="ltr">
+          <input
+            id="ytUrlInput"
+            type="text"
+            placeholder="ضع رابط يوتيوب أو ابحث..."
+            class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-red-500/30 text-xs text-white font-math outline-none focus:border-red-400 placeholder-slate-500"
+          />
+          <button id="ytLoadBtn" class="px-3 py-1.5 rounded-xl bg-gradient-to-l from-red-600 to-rose-500 hover:brightness-110 text-white text-xs font-bold shrink-0 transition">
+            تشغيل
+          </button>
+        </div>
+        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-red-500/25 shadow-inner">
+          <iframe
+            id="ytIframe"
+            class="w-full h-full"
+            src=""
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scientific & Keypad Grid -->
+    <section class="grid grid-cols-5 gap-2 sm:gap-2.5" dir="ltr">
+      <!-- Row 1: Mode & Trig -->
+      <button class="calc-btn btn-sci py-2.5" data-action="toggle-angle" id="angleBtn">DEG</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="sin(">sin</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="cos(">cos</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="tan(">tan</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="abs(">|x|</button>
+
+      <!-- Row 2: Inverse Trig & Logs -->
+      <button class="calc-btn btn-sci py-2.5" data-insert="asin(">sin⁻¹</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="acos(">cos⁻¹</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="atan(">tan⁻¹</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="log(">log</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="ln(">ln</button>
+
+      <!-- Row 3: Power, Root, Constants, Parens -->
+      <button class="calc-btn btn-sci py-2.5" data-insert="^">xʸ</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="sqrt(">√</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="!">n!</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="(">(</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert=")">)</button>
+
+      <!-- Row 4: Constants & Clear -->
+      <button class="calc-btn btn-sci py-2.5" data-insert="π">π</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="e">e</button>
+      <button class="calc-btn btn-sci py-2.5" data-insert="%">%</button>
+      <button class="calc-btn btn-danger py-2.5 font-bold text-sm" data-action="del">DEL</button>
+      <button class="calc-btn btn-danger py-2.5 font-bold text-sm" data-action="ac">AC</button>
+
+      <!-- Row 5: Numbers & Operators -->
+      <button class="calc-btn btn-num py-3.5" data-insert="7">7</button>
+      <button class="calc-btn btn-num py-3.5" data-insert="8">8</button>
+      <button class="calc-btn btn-num py-3.5" data-insert="9">9</button>
+      <button class="calc-btn btn-op py-3.5" data-insert="÷">÷</button>
+      <button class="calc-btn btn-sci py-3.5" data-insert="Ans">Ans</button>
+
+      <!-- Row 6 -->
+      <button class="calc-btn btn-num py-3.5" data-insert="4">4</button>
+      <button class="calc-btn btn-num py-3.5" data-insert="5">5</button>
+      <button class="calc-btn btn-num py-3.5" data-insert="6">6</button>
+      <button class="calc-btn btn-op py-3.5" data-insert="×">×</button>
+      <button class="calc-btn btn-sci py-3.5" data-insert="A">A</button>
+
+      <!-- Row 7 -->
+      <button class="calc-btn btn-num py-3.5" data-insert="1">1</button>
+      <button class="calc-btn btn-num py-3.5" data-insert="2">2</button>
+      <button class="calc-btn btn-num py-3.5" data-insert="3">3</button>
+      <button class="calc-btn btn-op py-3.5" data-insert="-">−</button>
+      <button class="calc-btn btn-sci py-3.5" data-insert="B">B</button>
+
+      <!-- Row 8 -->
+      <button class="calc-btn btn-num py-3.5" data-insert="0">0</button>
+      <button class="calc-btn btn-num py-3.5" data-insert=".">.</button>
+      <button class="calc-btn btn-eq py-3.5 col-span-2" data-action="eval">=</button>
+      <button class="calc-btn btn-op py-3.5" data-insert="+">+</button>
+    </section>
+
+    <!-- Collapsible History Drawer -->
+    <div id="historyDrawer" class="hidden mt-3.5 pt-3 border-t border-white/10">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-pink-300">سجل العمليات</span>
+        <button id="clearHistoryBtn" class="text-[11px] text-rose-400 hover:text-rose-300">مسح السجل</button>
+      </div>
+      <div id="historyList" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
+    </div>
+  </main>
+
+  <!-- ==================== PROGRAMMABLE MODAL ==================== -->
+  <div id="programModal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 bg-slate-950/70 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl w-full max-w-lg p-5 max-h-[90vh] flex flex-col border border-purple-400/30">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold bg-gradient-to-l from-purple-300 to-cyan-300 bg-clip-text text-transparent">
+          لوحة البرمجة والمتغيرات
+        </h2>
+        <button id="closeProgramModal" class="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto space-y-5 pr-1">
+        <!-- Variables Section -->
+        <div>
+          <h3 class="text-sm font-bold text-cyan-300 mb-2">المتغيرات المخصصة</h3>
+          <div class="grid grid-cols-5 gap-2" dir="ltr" id="varsContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Add Custom Formula Section -->
+        <div class="p-3.5 rounded-2xl bg-slate-900/60 border border-white/10 space-y-2.5">
+          <h3 class="text-sm font-bold text-purple-300">إنشاء دالة / برنامج جديد</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="progName" type="text" placeholder="الاسم (مثال: مساحة الدائرة)" class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white outline-none focus:border-cyan-400" />
+            <input id="progFormula" type="text" dir="ltr" placeholder="π * x^2" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-950/80 border border-white/10 text-sm font-math text-cyan-200 outline-none focus:border-purple-400" />
+            <input id="progDefaultX" type="number" step="any" dir="ltr" placeholder="x = 1" class="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/10 text-sm font-math text-white outline-none focus:border-cyan-400" />
+          </div>
+          <button id="saveProgBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-purple-600 to-cyan-500 text-white text-sm font-bold shadow-lg hover:brightness-110 transition">
+            حفظ البرنامج
+          </button>
+        </div>
+
+        <!-- Saved Programs List -->
+        <div>
+          <h3 class="text-sm font-bold text-pink-300 mb-2">البرامج المحفوظة</h3>
+          <div id="savedProgsList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECRET TERMINAL MODAL (404 =) ==================== -->
+  <div id="terminalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl w-full max-w-xl p-4 sm:p-5 border border-emerald-400/35 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h2 class="text-sm sm:text-base font-extrabold text-emerald-300 font-math">iOS 26 // SYSTEM SHELL</h2>
+        </div>
+        <button id="closeTerminalBtn" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">
+          إغلاق ✕
+        </button>
+      </div>
+      <div id="terminalOutput" dir="ltr" class="h-56 overflow-y-auto rounded-2xl bg-black/75 border border-emerald-500/20 p-3 font-math text-xs text-emerald-300 space-y-1.5">
+        <div class="text-slate-400">Type <span class="text-cyan-300">help</span>, <span class="text-cyan-300">codes</span>, <span class="text-cyan-300">status</span>, or <span class="text-cyan-300">clear</span>.</div>
+      </div>
+      <form id="terminalForm" dir="ltr" class="flex items-center gap-2">
+        <span class="text-emerald-400 font-math font-bold">$</span>
+        <input id="terminalInput" type="text" placeholder="enter command..." class="flex-1 px-3 py-2 rounded-xl bg-black/70 border border-white/15 text-xs sm:text-sm font-math text-white outline-none focus:border-emerald-400" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
+          Run
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. SECRET GRAPHING MODE ==================== -->
+  <section id="graphView" class="hidden relative z-10 w-full max-w-6xl glass-panel rounded-3xl p-3 sm:p-5 flex-col gap-3 max-h-[95vh]">
+    <!-- Graph Header -->
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M3 21h18M3 3v18"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold bg-gradient-to-l from-cyan-300 via-fuchsia-300 to-lime-300 bg-clip-text text-transparent">
+            أداة تمثيل الدوال البيانية
+          </h2>
+          <p class="text-[11px] text-slate-400">مرّر المؤشر أو اسحب للتنقل • استخدم عجلة الفأرة للتكبير</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="coordReadout" dir="ltr" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/75 border border-cyan-400/30 font-math text-xs text-cyan-300">
+          x: 0.00 , y: 0.00
+        </div>
+        <button id="backToCalcBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-pink-500/30 to-purple-600/40 hover:from-pink-500/50 hover:to-purple-500/60 border border-pink-400/40 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+          العودة للحاسبة
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Graph Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 flex-1 min-h-0">
+      <!-- Sidebar: Function Inputs -->
+      <aside class="lg:col-span-4 flex flex-col gap-3 max-h-[38vh] lg:max-h-[72vh] overflow-y-auto pr-1">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-cyan-300">الدوال (f(x))</span>
+          <button id="addFuncBtn" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition">
+            + إضافة دالة
+          </button>
+        </div>
+
+        <div id="functionsList" class="space-y-2.5" dir="ltr"></div>
+
+        <!-- Quick Symbol Bar -->
+        <div class="p-2.5 rounded-2xl bg-slate-950/60 border border-white/10">
+          <div class="text-[11px] text-slate-400 mb-1.5">إدراج سريع في الدالة النشطة:</div>
+          <div class="flex flex-wrap gap-1.5" dir="ltr" id="graphSymbols">
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="x">x</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="^2">x²</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="sin(">sin</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="cos(">cos</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="tan(">tan</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="sqrt(">√</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="abs(">|x|</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="log(">log</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="ln(">ln</button>
+            <button class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-math text-cyan-300" data-sym="π">π</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Canvas Area -->
+      <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-cyan-400/25 bg-[#050814] h-[52vh] lg:h-[72vh] shadow-inner">
+        <canvas id="graphCanvas"></canvas>
+
+        <!-- Canvas Controls -->
+        <div class="absolute bottom-3 left-3 flex flex-col gap-1.5" dir="ltr">
+          <button id="zoomInBtn" title="تكبير" class="w-9 h-9 rounded-xl glass-panel text-cyan-300 font-bold text-lg hover:bg-cyan-500/20 flex items-center justify-center">+</button>
+          <button id="zoomOutBtn" title="تصغير" class="w-9 h-9 rounded-xl glass-panel text-cyan-300 font-bold text-lg hover:bg-cyan-500/20 flex items-center justify-center">−</button>
+          <button id="resetViewBtn" title="إعادة ضبط" class="w-9 h-9 rounded-xl glass-panel text-purple-300 text-xs font-bold hover:bg-purple-500/20 flex items-center justify-center">⌂</button>
+        </div>
+
+        <!-- Mobile Coord Pill -->
+        <div id="mobileCoordReadout" dir="ltr" class="sm:hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-cyan-400/30 font-math text-[11px] text-cyan-300">
+          (0.00, 0.00)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SECRET 2D HORROR GAME MODE (12 =) ==================== -->
+  <section id="horrorGameView" class="hidden fixed inset-0 z-50 bg-[#050304] flex-col overflow-hidden select-none">
+    <!-- Top HUD -->
+    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 bg-gradient-to-b from-black/90 to-transparent border-b border-red-900/40">
+      <div class="flex items-center gap-3">
+        <div class="px-3 py-1 rounded-xl bg-red-950/80 border border-red-600/50 text-red-200 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>🔑</span>
+          <span id="hgKeysText">المفاتيح: 0 / 3</span>
+        </div>
+        <div id="hgRoomText" class="hidden sm:block px-3 py-1 rounded-xl bg-zinc-900/80 border border-zinc-700/60 text-zinc-300 text-xs font-bold">
+          المدخل الرئيسي
+        </div>
+        <div id="hgStatusText" class="px-2.5 py-1 rounded-xl bg-amber-950/70 border border-amber-500/40 text-amber-300 text-xs font-bold">
+          ابحث عن المفاتيح واهرب!
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="hgFlashlightBtn" class="px-2.5 py-1.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-amber-400/40 text-amber-200 text-xs font-bold">
+          🔦 المصباح (F)
+        </button>
+        <button id="hgExitBtn" class="px-3 py-1.5 rounded-xl bg-red-900/60 hover:bg-red-800/80 border border-red-500/50 text-red-100 text-xs font-bold">
+          خروج للحاسبة
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Canvas Container -->
+    <div class="relative flex-1 w-full min-h-0">
+      <canvas id="horrorGameCanvas" class="w-full h-full block"></canvas>
+
+      <!-- Danger Heartbeat Vignette Overlay -->
+      <div id="hgDangerOverlay" class="pointer-events-none absolute inset-0 transition-opacity duration-200" style="opacity:0; background: radial-gradient(circle, transparent 35%, rgba(185,28,28,0.65) 100%);"></div>
+
+      <!-- Jump Scare / Win / Lose Overlay -->
+      <div id="hgEndOverlay" class="hidden absolute inset-0 z-30 bg-black/92 backdrop-blur-sm flex-col items-center justify-center text-center p-6">
+        <div id="hgEndIcon" class="text-6xl mb-4">👁️</div>
+        <h2 id="hgEndTitle" class="text-3xl sm:text-5xl font-extrabold text-red-500 mb-3" style="text-shadow: 0 0 24px rgba(220,38,38,0.9);">أمسكت بك العجوز!</h2>
+        <p id="hgEndSub" class="text-zinc-300 text-sm sm:text-base max-w-md mb-6">لم تتمكن من الهروب من المنزل المهجور في الوقت المناسب...</p>
+        <div class="flex gap-3">
+          <button id="hgRestartBtn" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-red-700 to-red-500 text-white font-bold shadow-lg shadow-red-900/60 hover:brightness-110 transition">
+            إعادة المحاولة
+          </button>
+          <button id="hgEndExitBtn" class="px-6 py-3 rounded-2xl bg-zinc-800 border border-zinc-600 text-zinc-200 font-bold hover:bg-zinc-700 transition">
+            العودة للحاسبة
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / On-Screen Controls -->
+      <div class="absolute bottom-3 inset-x-3 z-20 flex items-center justify-between pointer-events-none">
+        <div class="flex items-center gap-2 pointer-events-auto" dir="ltr">
+          <button id="hgLeftBtn" class="w-14 h-14 rounded-2xl bg-zinc-900/75 active:bg-red-900/70 border border-white/20 text-white text-2xl font-bold flex items-center justify-center backdrop-blur-sm">◀</button>
+          <button id="hgRightBtn" class="w-14 h-14 rounded-2xl bg-zinc-900/75 active:bg-red-900/70 border border-white/20 text-white text-2xl font-bold flex items-center justify-center backdrop-blur-sm">▶</button>
+        </div>
+        <div class="flex items-center gap-2 pointer-events-auto">
+          <button id="hgHideBtn" class="px-4 h-14 rounded-2xl bg-purple-950/75 active:bg-purple-800/80 border border-purple-400/40 text-purple-100 text-xs font-bold flex items-center justify-center backdrop-blur-sm">
+            اختباء (E)
+          </button>
+          <button id="hgJumpBtn" class="w-14 h-14 rounded-2xl bg-amber-900/75 active:bg-amber-700/80 border border-amber-400/50 text-amber-100 text-lg font-bold flex items-center justify-center backdrop-blur-sm">
+            ▲
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SECRET WEB BROWSER MODE (659022300 =) ==================== -->
+  <section id="browserView" class="hidden relative z-10 w-full max-w-6xl glass-panel rounded-3xl p-3 sm:p-4 flex-col gap-3 h-[92vh] max-h-[92vh]">
+    <!-- Browser Top Toolbar -->
+    <header class="flex flex-wrap items-center gap-2 pb-2.5 border-b border-white/10" dir="ltr">
+      <!-- Window Controls & Nav Buttons -->
+      <div class="flex items-center gap-1.5">
+        <button id="brBackBtn" title="رجوع" class="w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-slate-200 flex items-center justify-center transition active:scale-95">◀</button>
+        <button id="brForwardBtn" title="للأمام" class="w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-slate-200 flex items-center justify-center transition active:scale-95">▶</button>
+        <button id="brReloadBtn" title="تحديث" class="w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-cyan-300 flex items-center justify-center transition active:scale-95">↻</button>
+        <button id="brHomeBtn" title="الرئيسية" class="w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-purple-300 flex items-center justify-center transition active:scale-95">⌂</button>
+      </div>
+
+      <!-- URL / Search Bar -->
+      <form id="brForm" class="flex-1 flex items-center gap-1.5 min-w-[200px]">
+        <div class="flex-1 flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-slate-950/85 border border-cyan-400/35 focus-within:border-cyan-400 transition">
+          <span class="text-xs text-cyan-400">🔒</span>
+          <input
+            id="brUrlInput"
+            type="text"
+            placeholder="أدخل رابط موقع أو كلمة للبحث..."
+            class="w-full bg-transparent text-xs sm:text-sm font-math text-white outline-none placeholder-slate-500"
+          />
+        </div>
+        <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-l from-cyan-500 to-blue-600 hover:brightness-110 text-slate-950 font-bold text-xs sm:text-sm transition active:scale-95">
+          انتقال
+        </button>
+      </form>
+
+      <!-- External & Exit -->
+      <div class="flex items-center gap-1.5" dir="rtl">
+        <a id="brExternalLink" href="https://ar.wikipedia.org" target="_blank" rel="noopener noreferrer" title="فتح في نافذة جديدة" class="px-2.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-xs font-bold text-sky-300 transition">
+          ↗ خارجي
+        </a>
+        <button id="backFromBrowserBtn" class="px-3 py-1.5 rounded-xl bg-gradient-to-l from-pink-500/30 to-purple-600/40 hover:from-pink-500/50 hover:to-purple-500/60 border border-pink-400/40 text-white text-xs font-bold transition active:scale-95">
+          العودة للحاسبة
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Bookmarks Bar -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" dir="rtl">
+      <span class="text-[11px] text-slate-400 shrink-0">مفضلة سريعة:</span>
+      <button class="br-bookmark px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-cyan-500/20 border border-white/10 text-xs text-cyan-200 shrink-0 transition" data-url="https://ar.wikipedia.org">ويكيبيديا</button>
+      <button class="br-bookmark px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-cyan-500/20 border border-white/10 text-xs text-emerald-200 shrink-0 transition" data-url="https://www.openstreetmap.org/export/embed.html">خريطة العالم</button>
+      <button class="br-bookmark px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-cyan-500/20 border border-white/10 text-xs text-amber-200 shrink-0 transition" data-url="https://duckduckgo.com/?kae=d">DuckDuckGo</button>
+      <button class="br-bookmark px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-cyan-500/20 border border-white/10 text-xs text-purple-200 shrink-0 transition" data-url="https://archive.org">Internet Archive</button>
+    </div>
+
+    <!-- Browser Viewport -->
+    <div class="relative flex-1 w-full rounded-2xl overflow-hidden bg-slate-950 border border-cyan-400/25 min-h-0">
+      <!-- Start Page (Shown initially / on Home) -->
+      <div id="brStartPage" class="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#070b1a] via-[#0d142c] to-[#130d24]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 mb-4 text-3xl">
+          🌐
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold bg-gradient-to-l from-cyan-300 via-sky-200 to-purple-300 bg-clip-text text-transparent mb-2">
+          المتصفح السري
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md mb-6">
+          اكتب أي رابط في الشريط العلوي أو اختر أحد المواقع السريعة. ملاحظة: بعض المواقع تمنع العرض المدمج، ويمكنك فتحها عبر زر <strong>↗ خارجي</strong>.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-xl">
+          <button class="br-bookmark p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-400/25 flex flex-col items-center gap-1.5 transition" data-url="https://ar.wikipedia.org">
+            <span class="text-2xl">📚</span>
+            <span class="text-xs font-bold text-white">ويكيبيديا</span>
+          </button>
+          <button class="br-bookmark p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-emerald-400/25 flex flex-col items-center gap-1.5 transition" data-url="https://www.openstreetmap.org/export/embed.html">
+            <span class="text-2xl">🗺️</span>
+            <span class="text-xs font-bold text-white">الخريطة</span>
+          </button>
+          <button class="br-bookmark p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-amber-400/25 flex flex-col items-center gap-1.5 transition" data-url="https://duckduckgo.com/?kae=d">
+            <span class="text-2xl">🦆</span>
+            <span class="text-xs font-bold text-white">بحث</span>
+          </button>
+          <button class="br-bookmark p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-purple-400/25 flex flex-col items-center gap-1.5 transition" data-url="https://archive.org">
+            <span class="text-2xl">🏛️</span>
+            <span class="text-xs font-bold text-white">الأرشيف</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Embedded Web Frame -->
+      <iframe
+        id="brIframe"
+        class="w-full h-full bg-white"
+        src=""
+        sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // STATE & AUDIO
+    // =========================================================================
+    const state = {
+      expression: '',
+      lastAns: 0,
+      isDeg: true,
+      soundEnabled: true,
+      history: JSON.parse(localStorage.getItem('calc_history') || '[]'),
+      vars: JSON.parse(localStorage.getItem('calc_vars') || '{"A":0,"B":0,"C":0,"X":0,"Y":0}'),
+      programs: JSON.parse(localStorage.getItem('calc_programs') || JSON.stringify([
+        { name: 'مساحة الدائرة', formula: 'π * x^2', x: 5 },
+        { name: 'معادلة تربيعية', formula: 'x^2 + 2*x - 3', x: 2 }
+      ])),
+      graphMode: false,
+      activeFuncId: 1,
+      horrorMode: false,
+      horrorGameMode: false,
+      browserMode: false,
+      brokenMode: false,
+      acClickCount: 0,
+      acClickTimer: null
+    };
+
+    const horrorMessages = [
+      'لا يمكنك الهروب من المجهول...',
+      'لقد فتحت الباب الخطأ!',
+      'أنا أراقبك من خلف الشاشة...',
+      'الأرقام لم تعد تنفعك هنا...',
+      '666... خطأ قاتل في الواقع',
+      'توقف عن الحساب قبل فوات الأوان',
+      'الوقت ينفد...',
+      'لا قسمة على الصفر... إلا في الجحيم',
+      'هل تسمع صوت التنفس خلفك؟'
+    ];
+
+    let horrorDrone = null;
+    let horrorParticles = [];
+    let horrorAnimId = null;
+    let audioCtx = null;
+
+    // Core Display & Toast DOM References
+    const calcInput = document.getElementById('calcInput');
+    const prevExpression = document.getElementById('prevExpression');
+    const liveResult = document.getElementById('liveResult');
+    const ansPreview = document.getElementById('ansPreview');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function playWarpSound() {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.35);
+        osc.frequency.exponentialRampToValueAtTime(220, now + 0.75);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.8);
+      } catch (e) {}
+    }
+
+    function factorial(n) {
+      if (n < 0 || !Number.isFinite(n)) return NaN;
+      if (n === 0 || n === 1) return 1;
+      if (n > 170) return Infinity;
+      if (Math.floor(n) !== n) return NaN;
+      let res = 1;
+      for (let i = 2; i <= n; i++) res *= i;
+      return res;
+    }
+
+    function evaluateMath(rawExpr, xVal = null, useDeg = state.isDeg) {
+      try {
+        if (!rawExpr || !rawExpr.trim()) return NaN;
+        let expr = rawExpr
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/−/g, '-')
+          .replace(/π/g, 'Math.PI')
+          .replace(/\bAns\b/g, `(${state.lastAns})`)
+          .replace(/%/g, '/100')
+          .replace(/\^/g, '**');
+
+        // Replace factorial e.g. 5!
+        expr = expr.replace(/(\d+(?:\.\d+)?)\s*!/g, 'factorial($1)');
+
+        // Replace variables A, B, C, X, Y
+        Object.keys(state.vars).forEach(v => {
+          const val = state.vars[v];
+          expr = expr.replace(new RegExp(`\\b${v}\\b`, 'g'), `(${val})`);
+        });
+
+        // Replace lowercase x for graphing / formulas
+        if (xVal !== null) {
+          expr = expr.replace(/\bx\b/g, `(${xVal})`);
+        }
+
+        // Trig & math functions
+        const toRad = useDeg ? '*(Math.PI/180)' : '';
+        const fromRad = useDeg ? '*(180/Math.PI)' : '';
+        expr = expr
+          .replace(/\basin\(/g, `Math.asin(`)
+          .replace(/\bacos\(/g, `Math.acos(`)
+          .replace(/\batan\(/g, `Math.atan(`)
+          .replace(/\bsin\(([^)]+)\)/g, `Math.sin(($1)${toRad})`)
+          .replace(/\bcos\(([^)]+)\)/g, `Math.cos(($1)${toRad})`)
+          .replace(/\btan\(([^)]+)\)/g, `Math.tan(($1)${toRad})`)
+          .replace(/\babs\(/g, 'Math.abs(')
+          .replace(/\bsqrt\(/g, 'Math.sqrt(')
+          .replace(/\blog\(/g, 'Math.log10(')
+          .replace(/\bln\(/g, 'Math.log(')
+          .replace(/\be\b/g, 'Math.E');
+
+        if (useDeg) {
+          expr = expr
+            .replace(/Math\.asin\(([^)]+)\)/g, `(Math.asin($1)${fromRad})`)
+            .replace(/Math\.acos\(([^)]+)\)/g, `(Math.acos($1)${fromRad})`)
+            .replace(/Math\.atan\(([^)]+)\)/g, `(Math.atan($1)${fromRad})`);
+        }
+
+        const fn = new Function('factorial', `return (${expr});`);
+        const val = fn(factorial);
+        return typeof val === 'number' ? val : NaN;
+      } catch (e) {
+        return NaN;
+      }
+    }
+
+    function formatNumber(num) {
+      if (!Number.isFinite(num)) return String(num);
+      if (Math.abs(num) > 1e12 || (Math.abs(num) < 1e-7 && num !== 0)) {
+        return num.toExponential(6).replace(/\.?0+e/, 'e');
+      }
+      return parseFloat(num.toPrecision(10)).toString();
+    }
+
+    function updateDisplay() {
+      if (calcInput) calcInput.value = state.expression;
+      if (ansPreview) ansPreview.textContent = `Ans = ${formatNumber(state.lastAns)}`;
+      if (!liveResult) return;
+      if (!state.expression.trim()) {
+        liveResult.textContent = '';
+        return;
+      }
+      if (state.horrorMode && state.expression === 'ERROR 666') {
+        return;
+      }
+      const res = evaluateMath(state.expression);
+      if (Number.isFinite(res)) {
+        liveResult.textContent = state.brokenMode ? `= ${formatNumber(getBrokenResult(res))}` : `= ${formatNumber(res)}`;
+      } else {
+        liveResult.textContent = '';
+      }
+    }
+
+    function getBrokenResult(realResult) {
+      const strategies = [
+        () => realResult + Math.floor(Math.random() * 15) + 1,
+        () => realResult - (Math.floor(Math.random() * 12) + 1),
+        () => realResult * (Math.random() > 0.5 ? 2 : 0.5) + 3,
+        () => Math.floor(Math.random() * 999) - 200,
+        () => Number((realResult + Math.random() * 7).toFixed(2))
+      ];
+      return strategies[Math.floor(Math.random() * strategies.length)]();
+    }
+
+    function toggleBrokenMode() {
+      state.brokenMode = !state.brokenMode;
+      playClickSound(state.brokenMode ? 240 : 720, 0.12, 'sawtooth');
+      const memBadge = document.getElementById('memBadge');
+      if (state.brokenMode) {
+        if (memBadge) {
+          memBadge.textContent = 'ERR';
+          memBadge.className = 'text-[10px] font-math font-bold px-1.5 py-0.5 rounded-md bg-amber-500/25 text-amber-300 border border-amber-400/50 animate-pulse';
+        }
+        state.expression = '';
+        prevExpression.textContent = 'تم تفعيل وضع العطل!';
+        updateDisplay();
+        showToast('⚠️ الآلة الحاسبة الآن معطلة وتحسب بالخطأ!');
+      } else {
+        if (memBadge) {
+          memBadge.textContent = 'PRO';
+          memBadge.className = 'text-[10px] font-math font-bold px-1.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-400/30';
+        }
+        state.expression = '';
+        prevExpression.textContent = '';
+        updateDisplay();
+        showToast('✓ تم إصلاح الآلة الحاسبة والعودة للوضع الدقيق');
+      }
+    }
+
+    function handleInsert(val) {
+      playClickSound(620, 0.045);
+      if (state.expression === 'ERROR 666') state.expression = '';
+      state.expression += val;
+      updateDisplay();
+    }
+
+    function handleDelete() {
+      playClickSound(400, 0.05, 'triangle');
+      if (state.expression === 'ERROR 666') {
+        state.expression = '';
+      } else {
+        state.expression = state.expression.slice(0, -1);
+      }
+      updateDisplay();
+    }
+
+    function getRandomHorrorMsg() {
+      return horrorMessages[Math.floor(Math.random() * horrorMessages.length)];
+    }
+
+    function playClickSound(freq = 620, duration = 0.045, type = 'sine') {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        if (state.horrorMode) {
+          osc.type = 'sawtooth';
+          const spookyFreq = 90 + Math.random() * 110;
+          osc.frequency.setValueAtTime(spookyFreq, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(45, audioCtx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.1);
+          return;
+        }
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playHorrorScreech() {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        // Dissonant metallic screech
+        [110, 155, 622, 659].forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = i % 2 === 0 ? 'sawtooth' : 'square';
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * (i < 2 ? 0.5 : 1.4), now + 0.9);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.95);
+        });
+      } catch (e) {}
+    }
+
+    function startHorrorDrone() {
+      if (!state.soundEnabled || horrorDrone) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc1.type = 'sawtooth';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(42, audioCtx.currentTime);
+        osc2.frequency.setValueAtTime(46.5, audioCtx.currentTime); // eerie beating
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(140, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc1.start();
+        osc2.start();
+        horrorDrone = { osc1, osc2, gain };
+      } catch (e) {}
+    }
+
+    function stopHorrorDrone() {
+      if (horrorDrone) {
+        try {
+          horrorDrone.osc1.stop();
+          horrorDrone.osc2.stop();
+        } catch (e) {}
+        horrorDrone = null;
+      }
+    }
+
+    // Horror Background Falling Blood & Glitch Lines Canvas
+    const horrorCanvas = document.getElementById('horrorCanvas');
+    const hCtx = horrorCanvas.getContext('2d');
+
+    function initHorrorCanvas() {
+      const w = (horrorCanvas.width = window.innerWidth);
+      const h = (horrorCanvas.height = window.innerHeight);
+      horrorParticles = Array.from({ length: 45 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        len: 12 + Math.random() * 28,
+        speed: 1.5 + Math.random() * 3.8,
+        width: 1 + Math.random() * 2.5,
+        alpha: 0.25 + Math.random() * 0.55
+      }));
+    }
+
+    function drawHorrorCanvas() {
+      if (!state.horrorMode) return;
+      const w = horrorCanvas.width;
+      const h = horrorCanvas.height;
+      hCtx.fillStyle = 'rgba(3, 0, 0, 0.25)';
+      hCtx.fillRect(0, 0, w, h);
+
+      // Falling crimson drops
+      horrorParticles.forEach(p => {
+        hCtx.strokeStyle = `rgba(220, 38, 38, ${p.alpha})`;
+        hCtx.lineWidth = p.width;
+        hCtx.beginPath();
+        hCtx.moveTo(p.x, p.y);
+        hCtx.lineTo(p.x, p.y + p.len);
+        hCtx.stroke();
+        p.y += p.speed;
+        if (p.y > h) {
+          p.y = -p.len;
+          p.x = Math.random() * w;
+        }
+      });
+
+      // Occasional horizontal glitch tear
+      if (Math.random() < 0.08) {
+        const gy = Math.random() * h;
+        const gh = 2 + Math.random() * 8;
+        hCtx.fillStyle = `rgba(255, 0, 0, ${0.15 + Math.random() * 0.25})`;
+        hCtx.fillRect(0, gy, w, gh);
+      }
+
+      horrorAnimId = requestAnimationFrame(drawHorrorCanvas);
+    }
+
+    function triggerHorrorGlitchPulse() {
+      const flash = document.getElementById('horrorFlash');
+      flash.classList.remove('active');
+      void flash.offsetWidth;
+      flash.classList.add('active');
+
+      const calcViewEl = document.getElementById('calculatorView');
+      calcViewEl.classList.remove('horror-shake');
+      void calcViewEl.offsetWidth;
+      calcViewEl.classList.add('horror-shake');
+    }
+
+    function enterHorrorMode() {
+      if (!state.horrorMode) {
+        state.horrorMode = true;
+        document.body.classList.add('horror-mode');
+        initHorrorCanvas();
+        drawHorrorCanvas();
+        startHorrorDrone();
+      }
+      playHorrorScreech();
+      triggerHorrorGlitchPulse();
+      const msg = getRandomHorrorMsg();
+      liveResult.textContent = msg;
+      prevExpression.textContent = 'خطأ قاتل: القسمة على الصفر';
+      state.expression = 'ERROR 666';
+      showToast(msg);
+    }
+
+    function exitHorrorMode() {
+      if (!state.horrorMode) return;
+      state.horrorMode = false;
+      document.body.classList.remove('horror-mode');
+      stopHorrorDrone();
+      if (horrorAnimId) cancelAnimationFrame(horrorAnimId);
+      hCtx.clearRect(0, 0, horrorCanvas.width, horrorCanvas.height);
+      state.expression = '';
+      prevExpression.textContent = '';
+      liveResult.textContent = '';
+      updateDisplay();
+      showToast('تم تطهير النظام والعودة للوضع الطبيعي');
+    }
+
+    document.getElementById('escapeHorrorBtn').addEventListener('click', exitHorrorMode);
+    function handleClear() {
+      // Triple-click AC quickly to escape horror mode or broken mode
+      if (state.horrorMode || state.brokenMode) {
+        state.acClickCount++;
+        clearTimeout(state.acClickTimer);
+        if (state.acClickCount >= 3) {
+          state.acClickCount = 0;
+          if (state.horrorMode) exitHorrorMode();
+          if (state.brokenMode) toggleBrokenMode();
+          return;
+        }
+        state.acClickTimer = setTimeout(() => { state.acClickCount = 0; }, 900);
+      }
+      playClickSound(300, 0.07, 'triangle');
+      state.expression = '';
+      prevExpression.textContent = '';
+      updateDisplay();
+    }
+
+    function handleEvaluate() {
+      const raw = state.expression.trim();
+      if (!raw) return;
+
+      // *** SECRET BROKEN CALCULATOR TRIGGER ***
+      // Strictly "100" followed by "=" toggles the broken calculator that gives wrong answers!
+      if (raw === '100') {
+        if (state.horrorMode) exitHorrorMode();
+        toggleBrokenMode();
+        return;
+      }
+
+      // *** SECRET EASTER EGG TRIGGER ***
+      // Strictly "2010" followed by "=" transforms into Graphing Mode (also escapes horror mode!)
+      if (raw === '2010') {
+        if (state.horrorMode) exitHorrorMode();
+        triggerSecretGraphMode();
+        return;
+      }
+
+      // *** SECRET 2D HORROR GAME TRIGGER ***
+      // Strictly "12" followed by "=" launches the Haunted Old Lady Mansion escape game!
+      if (raw === '12') {
+        if (state.horrorMode) exitHorrorMode();
+        launchHorrorGame();
+        return;
+      }
+
+      // *** SECRET EMBEDDED YOUTUBE IN DISPLAY TRIGGER ***
+      // Strictly "110" followed by "=" opens YouTube inside the calculator display area!
+      if (raw === '110') {
+        if (state.horrorMode) exitHorrorMode();
+        openSecretYouTube();
+        return;
+      }
+
+      // *** SECRET WEB BROWSER TRIGGER ***
+      // Strictly "659022300" followed by "=" transforms into the Secret Web Browser!
+      if (raw === '659022300') {
+        if (state.horrorMode) exitHorrorMode();
+        triggerSecretBrowserMode();
+        return;
+      }
+
+      // *** SECRET SYSTEM TERMINAL TRIGGER ***
+      // Strictly "404" followed by "=" opens the System Shell modal.
+      if (raw === '404') {
+        playWarpSound();
+        state.expression = '';
+        updateDisplay();
+        openTerminalModal();
+        return;
+      }
+
+      // Check for division by zero or non-finite result (Infinity, -Infinity, NaN)
+      const divZeroPattern = /([÷\/])\s*\(?0+(\.0+)?\)?(?![0-9.])/;
+      const result = evaluateMath(raw);
+
+      if (divZeroPattern.test(raw) || result === Infinity || result === -Infinity || Number.isNaN(result)) {
+        enterHorrorMode();
+        return;
+      }
+
+      if (!Number.isFinite(result)) {
+        playClickSound(180, 0.14, 'sawtooth');
+        liveResult.textContent = 'صيغة غير صالحة';
+        return;
+      }
+
+      if (state.horrorMode) {
+        playHorrorScreech();
+        triggerHorrorGlitchPulse();
+        const msg = getRandomHorrorMsg();
+        const formatted = formatNumber(result);
+        prevExpression.textContent = `${raw} =`;
+        state.lastAns = result;
+        state.expression = formatted;
+        updateDisplay();
+        liveResult.textContent = msg;
+        showToast(msg);
+        return;
+      }
+
+      if (state.brokenMode) {
+        playClickSound(220 + Math.random() * 140, 0.12, 'sawtooth');
+        const wrongResult = getBrokenResult(result);
+        const formatted = formatNumber(wrongResult);
+        prevExpression.textContent = `${raw} =`;
+        state.lastAns = wrongResult;
+        state.expression = formatted;
+        updateDisplay();
+        liveResult.textContent = 'أكيد صح؟';
+        return;
+      }
+
+      playClickSound(840, 0.08, 'triangle');
+      const formatted = formatNumber(result);
+      prevExpression.textContent = `${raw} =`;
+      state.lastAns = result;
+      state.history.unshift({ expr: raw, res: formatted });
+      if (state.history.length > 30) state.history.pop();
+      localStorage.setItem('calc_history', JSON.stringify(state.history));
+      state.expression = formatted;
+      renderHistory();
+      updateDisplay();
+    }
+
+    // Ripple Effect on Buttons
+    document.querySelectorAll('.calc-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const circle = document.createElement('span');
+        const diameter = Math.max(rect.width, rect.height);
+        circle.style.width = circle.style.height = `${diameter}px`;
+        circle.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+        circle.style.top = `${e.clientY - rect.top - diameter / 2}px`;
+        circle.classList.add('ripple');
+        btn.appendChild(circle);
+        setTimeout(() => circle.remove(), 550);
+
+        const ins = btn.getAttribute('data-insert');
+        const act = btn.getAttribute('data-action');
+        if (ins !== null) handleInsert(ins);
+        else if (act === 'del') handleDelete();
+        else if (act === 'ac') handleClear();
+        else if (act === 'eval') handleEvaluate();
+        else if (act === 'toggle-angle') {
+          state.isDeg = !state.isDeg;
+          const label = state.isDeg ? 'DEG' : 'RAD';
+          document.getElementById('angleBtn').textContent = label;
+          document.getElementById('angleBadge').textContent = label;
+          playClickSound(700, 0.05);
+          updateDisplay();
+        }
+      });
+    });
+
+    // Sound Toggle
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundIconOn').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('soundIconOff').classList.toggle('hidden', state.soundEnabled);
+      showToast(state.soundEnabled ? 'تم تفعيل الصوت' : 'تم كتم الصوت');
+    });
+
+    // History Drawer
+    const historyDrawer = document.getElementById('historyDrawer');
+    document.getElementById('historyBtn').addEventListener('click', () => {
+      playClickSound(520, 0.04);
+      historyDrawer.classList.toggle('hidden');
+      renderHistory();
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      state.history = [];
+      localStorage.setItem('calc_history', '[]');
+      renderHistory();
+    });
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      if (!state.history.length) {
+        list.innerHTML = `<div class="text-center text-xs text-slate-500 py-3">لا توجد عمليات محفوظة</div>`;
+        return;
+      }
+      list.innerHTML = state.history.map(item => `
+        <button class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/60 hover:bg-slate-800/80 border border-white/5 text-left font-math text-xs transition" dir="ltr" onclick="useHistoryItem('${item.res}')">
+          <span class="text-slate-400 truncate mr-2">${item.expr}</span>
+          <span class="text-cyan-300 font-bold shrink-0">= ${item.res}</span>
+        </button>
+      `).join('');
+    }
+    window.useHistoryItem = (res) => {
+      state.expression = res;
+      updateDisplay();
+      playClickSound(600, 0.04);
+    };
+
+    // Keyboard Support
+    window.addEventListener('keydown', (e) => {
+      if (state.graphMode || state.horrorGameMode || state.browserMode) return;
+      if (document.getElementById('programModal').classList.contains('flex')) return;
+
+      if ((e.key >= '0' && e.key <= '9') || e.key === '.' || e.key === '(' || e.key === ')' || e.key === '+' || e.key === '-' || e.key === '^' || e.key === '%') {
+        handleInsert(e.key);
+      } else if (e.key === '*') {
+        handleInsert('×');
+      } else if (e.key === '/') {
+        e.preventDefault();
+        handleInsert('÷');
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        handleEvaluate();
+      } else if (e.key === 'Backspace') {
+        handleDelete();
+      } else if (e.key === 'Escape') {
+        handleClear();
+      }
+    });
+
+    // =========================================================================
+    // PROGRAMMABLE MODAL (Variables & Custom Functions)
+    // =========================================================================
+    const programModal = document.getElementById('programModal');
+    const varsContainer = document.getElementById('varsContainer');
+    const savedProgsList = document.getElementById('savedProgsList');
+
+    function renderVariables() {
+      if (!varsContainer) return;
+      varsContainer.innerHTML = Object.keys(state.vars).map(key => `
+        <div class="p-2 rounded-xl bg-slate-950/80 border border-white/10 flex flex-col items-center gap-1">
+          <span class="text-xs font-math font-bold text-cyan-300">${key}</span>
+          <input
+            type="number"
+            step="any"
+            value="${state.vars[key]}"
+            onchange="updateVar('${key}', this.value)"
+            class="w-full bg-transparent text-center font-math text-xs text-white outline-none border-b border-white/10 focus:border-cyan-400"
+          />
+        </div>
+      `).join('');
+    }
+
+    window.updateVar = (key, val) => {
+      const parsed = parseFloat(val);
+      state.vars[key] = Number.isFinite(parsed) ? parsed : 0;
+      localStorage.setItem('calc_vars', JSON.stringify(state.vars));
+      updateDisplay();
+    };
+
+    function renderPrograms() {
+      if (!savedProgsList) return;
+      if (!state.programs.length) {
+        savedProgsList.innerHTML = `<div class="text-xs text-slate-500 text-center py-2">لا توجد برامج محفوظة</div>`;
+        return;
+      }
+      savedProgsList.innerHTML = state.programs.map((prog, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-950/70 border border-white/10">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${prog.name}</div>
+            <div class="text-[11px] font-math text-cyan-300 truncate" dir="ltr">f(x=${prog.x}) = ${prog.formula}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="runProgram(${idx})" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 text-xs font-bold">تشغيل</button>
+            <button onclick="deleteProgram(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.runProgram = (idx) => {
+      const prog = state.programs[idx];
+      if (!prog) return;
+      const val = evaluateMath(prog.formula, prog.x, state.isDeg);
+      if (!Number.isFinite(val)) {
+        showToast('تعذر حساب البرنامج');
+        return;
+      }
+      const formatted = formatNumber(val);
+      prevExpression.textContent = `${prog.name} (x=${prog.x})`;
+      state.lastAns = val;
+      state.expression = formatted;
+      updateDisplay();
+      programModal.classList.add('hidden');
+      programModal.classList.remove('flex');
+      showToast(`نتيجة ${prog.name}: ${formatted}`);
+    };
+
+    window.deleteProgram = (idx) => {
+      state.programs.splice(idx, 1);
+      localStorage.setItem('calc_programs', JSON.stringify(state.programs));
+      renderPrograms();
+    };
+
+    document.getElementById('programBtn').addEventListener('click', () => {
+      playClickSound(660, 0.05);
+      renderVariables();
+      renderPrograms();
+      programModal.classList.remove('hidden');
+      programModal.classList.add('flex');
+    });
+
+    document.getElementById('closeProgramModal').addEventListener('click', () => {
+      programModal.classList.add('hidden');
+      programModal.classList.remove('flex');
+    });
+
+    document.getElementById('saveProgBtn').addEventListener('click', () => {
+      const name = document.getElementById('progName').value.trim();
+      const formula = document.getElementById('progFormula').value.trim();
+      const xVal = parseFloat(document.getElementById('progDefaultX').value);
+      if (!name || !formula) {
+        showToast('يرجى إدخال اسم الدالة والصيغة');
+        return;
+      }
+      state.programs.unshift({
+        name,
+        formula,
+        x: Number.isFinite(xVal) ? xVal : 1
+      });
+      localStorage.setItem('calc_programs', JSON.stringify(state.programs));
+      document.getElementById('progName').value = '';
+      document.getElementById('progFormula').value = '';
+      document.getElementById('progDefaultX').value = '';
+      renderPrograms();
+      showToast('تم حفظ البرنامج بنجاح');
+    });
+
+    // =========================================================================
+    // SECRET TERMINAL MODAL (404 =)
+    // =========================================================================
+    const terminalModal = document.getElementById('terminalModal');
+    const terminalOutput = document.getElementById('terminalOutput');
+    const terminalInput = document.getElementById('terminalInput');
+
+    function appendTerminalLine(text, color = 'text-emerald-300') {
+      const div = document.createElement('div');
+      div.className = color;
+      div.textContent = text;
+      terminalOutput.appendChild(div);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function openTerminalModal() {
+      terminalModal.classList.remove('hidden');
+      terminalModal.classList.add('flex');
+      terminalInput.focus();
+    }
+
+    document.getElementById('closeTerminalBtn').addEventListener('click', () => {
+      terminalModal.classList.add('hidden');
+      terminalModal.classList.remove('flex');
+    });
+
+    document.getElementById('terminalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cmd = terminalInput.value.trim();
+      if (!cmd) return;
+      appendTerminalLine(`$ ${cmd}`, 'text-white');
+      terminalInput.value = '';
+
+      const lower = cmd.toLowerCase();
+      if (lower === 'clear') {
+        terminalOutput.innerHTML = '';
+      } else if (lower === 'help') {
+        appendTerminalLine('commands: help, codes, status, graph, browser, horror, game, broken, clear', 'text-cyan-300');
+      } else if (lower === 'codes') {
+        appendTerminalLine('2010 -> Graph | 12 -> Mansion Game | 110 -> YouTube | 659022300 -> Browser | 100 -> Broken Calc | 404 -> Shell', 'text-amber-300');
+      } else if (lower === 'status') {
+        appendTerminalLine(`angle=${state.isDeg ? 'DEG' : 'RAD'} | horror=${state.horrorMode} | broken=${state.brokenMode} | sound=${state.soundEnabled}`, 'text-purple-300');
+      } else if (lower === 'graph') {
+        terminalModal.classList.add('hidden');
+        terminalModal.classList.remove('flex');
+        triggerSecretGraphMode();
+      } else if (lower === 'browser') {
+        terminalModal.classList.add('hidden');
+        terminalModal.classList.remove('flex');
+        triggerSecretBrowserMode();
+      } else if (lower === 'horror') {
+        terminalModal.classList.add('hidden');
+        terminalModal.classList.remove('flex');
+        enterHorrorMode();
+      } else if (lower === 'game') {
+        terminalModal.classList.add('hidden');
+        terminalModal.classList.remove('flex');
+        launchHorrorGame();
+      } else if (lower === 'broken') {
+        toggleBrokenMode();
+        appendTerminalLine(`brokenMode = ${state.brokenMode}`, 'text-amber-300');
+      } else {
+        appendTerminalLine(`unknown command: ${cmd}`, 'text-rose-400');
+      }
+    });
+
+    // =========================================================================
+    // SECRET WEB BROWSER MODE (659022300 =)
+    // =========================================================================
+    const browserView = document.getElementById('browserView');
+    const brIframe = document.getElementById('brIframe');
+    const brUrlInput = document.getElementById('brUrlInput');
+    const brStartPage = document.getElementById('brStartPage');
+    const brExternalLink = document.getElementById('brExternalLink');
+    const brHistory = [];
+    let brHistoryIdx = -1;
+
+    function normalizeBrowserUrl(raw) {
+      const val = (raw || '').trim();
+      if (!val) return '';
+      if (/^https?:\/\//i.test(val)) return val;
+      if (val.includes('.') && !val.includes(' ')) return `https://${val}`;
+      return `https://ar.wikipedia.org/w/index.php?search=${encodeURIComponent(val)}`;
+    }
+
+    function navigateBrowser(url, pushHistory = true) {
+      const finalUrl = normalizeBrowserUrl(url);
+      if (!finalUrl) {
+        brStartPage.classList.remove('hidden');
+        brIframe.src = '';
+        return;
+      }
+      brStartPage.classList.add('hidden');
+      brUrlInput.value = finalUrl;
+      brExternalLink.href = finalUrl;
+      brIframe.src = finalUrl;
+      if (pushHistory) {
+        brHistory.splice(brHistoryIdx + 1);
+        brHistory.push(finalUrl);
+        brHistoryIdx = brHistory.length - 1;
+      }
+    }
+
+    function triggerSecretBrowserMode() {
+      playWarpSound();
+      warpOverlay.classList.remove('hidden');
+      warpOverlay.classList.add('active');
+      calcView.classList.add('mode-transition-out');
+
+      setTimeout(() => {
+        state.browserMode = true;
+        calcView.classList.add('hidden');
+        calcView.classList.remove('mode-transition-out');
+        graphView.classList.add('hidden');
+        browserView.classList.remove('hidden');
+        browserView.classList.add('flex', 'mode-transition-in');
+        showToast('تم تفعيل المتصفح السري!');
+        setTimeout(() => {
+          browserView.classList.remove('mode-transition-in');
+          warpOverlay.classList.remove('active');
+          warpOverlay.classList.add('hidden');
+        }, 650);
+      }, 420);
+    }
+
+    document.getElementById('backFromBrowserBtn').addEventListener('click', () => {
+      playClickSound(500, 0.08, 'triangle');
+      browserView.classList.add('mode-transition-out');
+      setTimeout(() => {
+        state.browserMode = false;
+        state.expression = '';
+        updateDisplay();
+        browserView.classList.add('hidden');
+        browserView.classList.remove('flex', 'mode-transition-out');
+        calcView.classList.remove('hidden');
+        calcView.classList.add('mode-transition-in');
+        setTimeout(() => calcView.classList.remove('mode-transition-in'), 550);
+      }, 380);
+    });
+
+    document.getElementById('brForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      navigateBrowser(brUrlInput.value, true);
+    });
+    document.getElementById('brHomeBtn').addEventListener('click', () => {
+      brStartPage.classList.remove('hidden');
+      brUrlInput.value = '';
+      brIframe.src = '';
+    });
+    document.getElementById('brReloadBtn').addEventListener('click', () => {
+      if (brIframe.src) brIframe.src = brIframe.src;
+    });
+    document.getElementById('brBackBtn').addEventListener('click', () => {
+      if (brHistoryIdx > 0) {
+        brHistoryIdx--;
+        navigateBrowser(brHistory[brHistoryIdx], false);
+      }
+    });
+    document.getElementById('brForwardBtn').addEventListener('click', () => {
+      if (brHistoryIdx < brHistory.length - 1) {
+        brHistoryIdx++;
+        navigateBrowser(brHistory[brHistoryIdx], false);
+      }
+    });
+    document.querySelectorAll('.br-bookmark').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigateBrowser(btn.dataset.url, true);
+      });
+    });
+
+    // =========================================================================
+    // SECRET TRANSFORMATION TO INTERACTIVE GRAPHING MODE
+    // =========================================================================
+    const calcView = document.getElementById('calculatorView');
+    const graphView = document.getElementById('graphView');
+    const warpOverlay = document.getElementById('warpOverlay');
+
+    function triggerSecretGraphMode() {
+      playWarpSound();
+      warpOverlay.classList.remove('hidden');
+      warpOverlay.classList.add('active');
+      calcView.classList.add('mode-transition-out');
+
+      setTimeout(() => {
+        state.graphMode = true;
+        calcView.classList.add('hidden');
+        calcView.classList.remove('mode-transition-out');
+        graphView.classList.remove('hidden');
+        graphView.classList.add('flex', 'mode-transition-in');
+        renderFunctionInputs();
+        resizeGraphCanvas();
+        drawGraph();
+        setTimeout(() => {
+          graphView.classList.remove('mode-transition-in');
+          warpOverlay.classList.remove('active');
+          warpOverlay.classList.add('hidden');
+        }, 650);
+      }, 420);
+    }
+
+    document.getElementById('backToCalcBtn').addEventListener('click', () => {
+      playClickSound(500, 0.08, 'triangle');
+      graphView.classList.add('mode-transition-out');
+      setTimeout(() => {
+        state.graphMode = false;
+        state.expression = '';
+        updateDisplay();
+        graphView.classList.add('hidden');
+        graphView.classList.remove('flex', 'mode-transition-out');
+        calcView.classList.remove('hidden');
+        calcView.classList.add('mode-transition-in');
+        setTimeout(() => calcView.classList.remove('mode-transition-in'), 550);
+      }, 380);
+    });
+
+    // =========================================================================
+    // GRAPHING ENGINE (HTML5 Canvas)
+    // =========================================================================
+    const neonColors = ['#00f2fe', '#ec4899', '#84cc16', '#f59e0b', '#a855f7'];
+    let graphFuncs = [
+      { id: 1, expr: 'sin(x)', color: '#00f2fe', visible: true },
+      { id: 2, expr: 'x^2 - 3', color: '#ec4899', visible: true }
+    ];
+    let nextFuncId = 3;
+
+    const canvas = document.getElementById('graphCanvas');
+    const ctx = canvas.getContext('2d');
+    const gState = {
+      offsetX: 0,
+      offsetY: 0,
+      scale: 52, // pixels per unit
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      hoverX: null,
+      hoverY: null
+    };
+
+    function resizeGraphCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.horrorMode) initHorrorCanvas();
+      if (state.graphMode) {
+        resizeGraphCanvas();
+        drawGraph();
+      }
+    });
+
+    function renderFunctionInputs() {
+      const container = document.getElementById('functionsList');
+      container.innerHTML = graphFuncs.map(f => `
+        <div class="flex items-center gap-2 p-2 rounded-2xl bg-slate-950/75 border ${state.activeFuncId === f.id ? 'border-cyan-400/60' : 'border-white/10'}">
+          <button onclick="toggleFuncVis(${f.id})" class="w-4 h-4 rounded-full shrink-0 transition ${f.visible ? '' : 'opacity-25'}" style="background:${f.color}; box-shadow: 0 0 10px ${f.color};"></button>
+          <span class="text-xs font-math text-slate-400 shrink-0">y=</span>
+          <input
+            type="text"
+            value="${f.expr}"
+            onfocus="state.activeFuncId=${f.id};"
+            oninput="updateFuncExpr(${f.id}, this.value)"
+            placeholder="sin(x)"
+            class="w-full bg-transparent text-sm font-math text-white outline-none"
+          />
+          <button onclick="removeFunc(${f.id})" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.updateFuncExpr = (id, val) => {
+      const f = graphFuncs.find(item => item.id === id);
+      if (f) {
+        f.expr = val;
+        drawGraph();
+      }
+    };
+    window.toggleFuncVis = (id) => {
+      const f = graphFuncs.find(item => item.id === id);
+      if (f) {
+        f.visible = !f.visible;
+        renderFunctionInputs();
+        drawGraph();
+      }
+    };
+    window.removeFunc = (id) => {
+      if (graphFuncs.length <= 1) return;
+      graphFuncs = graphFuncs.filter(item => item.id !== id);
+      if (state.activeFuncId === id) state.activeFuncId = graphFuncs[0].id;
+      renderFunctionInputs();
+      drawGraph();
+    };
+
+    document.getElementById('addFuncBtn').addEventListener('click', () => {
+      const color = neonColors[(nextFuncId - 1) % neonColors.length];
+      graphFuncs.push({ id: nextFuncId, expr: 'cos(x)*x/2', color, visible: true });
+      state.activeFuncId = nextFuncId;
+      nextFuncId++;
+      renderFunctionInputs();
+      drawGraph();
+    });
+
+    document.getElementById('graphSymbols').querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = graphFuncs.find(item => item.id === state.activeFuncId) || graphFuncs[0];
+        if (!f) return;
+        f.expr += btn.dataset.sym;
+        renderFunctionInputs();
+        drawGraph();
+      });
+    });
+
+    function drawGraph() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const cx = w / 2 + gState.offsetX;
+      const cy = h / 2 + gState.offsetY;
+      const s = gState.scale;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Background Grid Step
+      let step = 1;
+      if (s < 18) step = 5;
+      else if (s < 32) step = 2;
+      else if (s > 110) step = 0.5;
+      else if (s > 220) step = 0.25;
+
+      const xMin = Math.floor((-cx) / (s * step)) * step;
+      const xMax = Math.ceil((w - cx) / (s * step)) * step;
+      const yMin = Math.floor((cy - h) / (s * step)) * step;
+      const yMax = Math.ceil(cy / (s * step)) * step;
+
+      // Draw minor gridlines
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.beginPath();
+      for (let x = xMin; x <= xMax; x += step) {
+        const px = cx + x * s;
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, h);
+      }
+      for (let y = yMin; y <= yMax; y += step) {
+        const py = cy - y * s;
+        ctx.moveTo(0, py);
+        ctx.lineTo(w, py);
+      }
+      ctx.stroke();
+
+      // Draw Axes
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(0, cy);
+      ctx.lineTo(w, cy);
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, h);
+      ctx.stroke();
+
+      // Draw Tick Numbers
+      ctx.fillStyle = 'rgba(203, 213, 225, 0.65)';
+      ctx.font = '11px JetBrains Mono, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let x = xMin; x <= xMax; x += step) {
+        if (Math.abs(x) < 1e-9) continue;
+        const px = cx + x * s;
+        if (px > 15 && px < w - 15) {
+          ctx.fillText(parseFloat(x.toFixed(2)), px, Math.min(Math.max(cy + 6, 4), h - 18));
+        }
+      }
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let y = yMin; y <= yMax; y += step) {
+        if (Math.abs(y) < 1e-9) continue;
+        const py = cy - y * s;
+        if (py > 12 && py < h - 12) {
+          ctx.fillText(parseFloat(y.toFixed(2)), Math.min(Math.max(cx - 8, 28), w - 4), py);
+        }
+      }
+
+      // Plot Functions
+      graphFuncs.forEach(f => {
+        if (!f.visible || !f.expr.trim()) return;
+        ctx.save();
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 2.6;
+        ctx.shadowColor = f.color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+
+        let drawing = false;
+        let prevPy = null;
+        for (let px = 0; px <= w; px += 1.5) {
+          const xVal = (px - cx) / s;
+          const yVal = evaluateMath(f.expr, xVal, false); // radians for standard graphing
+          if (!Number.isFinite(yVal) || Math.abs(yVal) > 1e5) {
+            drawing = false;
+            prevPy = null;
+            continue;
+          }
+          const py = cy - yVal * s;
+          if (prevPy !== null && Math.abs(py - prevPy) > h * 1.2) {
+            drawing = false;
+          }
+          if (!drawing) {
+            ctx.moveTo(px, py);
+            drawing = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+          prevPy = py;
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Crosshair Hover Readout
+      if (gState.hoverX !== null && gState.hoverY !== null) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(gState.hoverX, 0);
+        ctx.lineTo(gState.hoverX, h);
+        ctx.moveTo(0, gState.hoverY);
+        ctx.lineTo(w, gState.hoverY);
+        ctx.stroke();
+        ctx.restore();
+
+        const mathX = (gState.hoverX - cx) / s;
+        const mathY = (cy - gState.hoverY) / s;
+        document.getElementById('coordReadout').textContent = `x: ${mathX.toFixed(2)} , y: ${mathY.toFixed(2)}`;
+        document.getElementById('mobileCoordReadout').textContent = `(${mathX.toFixed(2)}, ${mathY.toFixed(2)})`;
+      }
+    }
+
+    // Panning & Zooming Events
+    canvas.addEventListener('pointerdown', (e) => {
+      gState.dragging = true;
+      gState.lastX = e.clientX;
+      gState.lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { gState.dragging = false; });
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      gState.hoverX = e.clientX - rect.left;
+      gState.hoverY = e.clientY - rect.top;
+      if (gState.dragging) {
+        gState.offsetX += e.clientX - gState.lastX;
+        gState.offsetY += e.clientY - gState.lastY;
+        gState.lastX = e.clientX;
+        gState.lastY = e.clientY;
+      }
+      drawGraph();
+    });
+    canvas.addEventListener('pointerleave', () => {
+      gState.hoverX = null;
+      gState.hoverY = null;
+      drawGraph();
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.14 : 0.88;
+      gState.scale = Math.min(400, Math.max(8, gState.scale * factor));
+      drawGraph();
+    }, { passive: false });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      gState.scale = Math.min(400, gState.scale * 1.25);
+      drawGraph();
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      gState.scale = Math.max(8, gState.scale * 0.8);
+      drawGraph();
+    });
+    document.getElementById('resetViewBtn').addEventListener('click', () => {
+      gState.offsetX = 0;
+      gState.offsetY = 0;
+      gState.scale = 52;
+      drawGraph();
+    });
+
+    // =========================================================================
+    // 3. SECRET 2D HORROR ESCAPE GAME (Triggered by 12 =)
+    // =========================================================================
+    const hgView = document.getElementById('horrorGameView');
+    const hgCanvas = document.getElementById('horrorGameCanvas');
+    const hgCtx = hgCanvas.getContext('2d');
+    const hgKeysText = document.getElementById('hgKeysText');
+    const hgRoomText = document.getElementById('hgRoomText');
+    const hgStatusText = document.getElementById('hgStatusText');
+    const hgDangerOverlay = document.getElementById('hgDangerOverlay');
+    const hgEndOverlay = document.getElementById('hgEndOverlay');
+
+    const WORLD_WIDTH = 3600;
+    const FLOOR_Y = 470;
+    const CEILING_Y = 120;
+    const GRAVITY = 0.68;
+
+    const hgKeysPressed = { left: false, right: false };
+    let hgRafId = null;
+    let hgLastTime = 0;
+    let hgHeartbeatTimer = 0;
+    let hgStepTimer = 0;
+
+    // Detailed Mansion Rooms across 3600px width
+    const hgRooms = [
+      { name: 'المدخل الرئيسي', x1: 0, x2: 620, wall: '#1f1714', floor: '#3b261d' },
+      { name: 'غرفة المعيشة المهجورة', x1: 620, x2: 1280, wall: '#1b1d18', floor: '#332419' },
+      { name: 'المطبخ المظلم', x1: 1280, x2: 1860, wall: '#161b1c', floor: '#2a2623' },
+      { name: 'ممر اللوحات الملعونة', x1: 1860, x2: 2480, wall: '#201318', floor: '#2e1e1a' },
+      { name: 'غرفة نوم العجوز', x1: 2480, x2: 3040, wall: '#191420', floor: '#31211f' },
+      { name: 'القبو الخلفي (مستودع الأرواح)', x1: 3040, x2: 3600, wall: '#141214', floor: '#221c1c' }
+    ];
+
+    // Platforms (tables, beds, shelves you can jump on)
+    const hgPlatforms = [
+      { x: 760, y: 390, w: 140, h: 16 },
+      { x: 1020, y: 350, w: 120, h: 16 },
+      { x: 1420, y: 385, w: 170, h: 16 },
+      { x: 1670, y: 325, w: 130, h: 16 },
+      { x: 2040, y: 375, w: 150, h: 16 },
+      { x: 2630, y: 390, w: 180, h: 16 },
+      { x: 3200, y: 365, w: 150, h: 16 },
+      { x: 3390, y: 295, w: 130, h: 16 }
+    ];
+
+    // Wardrobes / Closets for hiding
+    const hgClosets = [
+      { x: 520, w: 58, h: 130 },
+      { x: 1180, w: 58, h: 130 },
+      { x: 1940, w: 58, h: 130 },
+      { x: 2890, w: 58, h: 130 },
+      { x: 3110, w: 58, h: 130 }
+    ];
+
+    let hgPlayer, hgGranny, hgGoldenKeys, hgGameOver, hgFlashlightOn, hgCameraX, hgFlicker;
+
+    function resetHorrorGameState() {
+      hgGameOver = false;
+      hgFlashlightOn = true;
+      hgFlicker = 1;
+      hgCameraX = 0;
+      hgPlayer = {
+        x: 150,
+        y: FLOOR_Y - 56,
+        w: 28,
+        h: 56,
+        vx: 0,
+        vy: 0,
+        facing: 1,
+        onGround: true,
+        hiding: false,
+        keys: 0
+      };
+      hgGranny = {
+        x: 2650,
+        y: FLOOR_Y - 68,
+        w: 36,
+        h: 68,
+        speed: 1.55,
+        chaseSpeed: 2.55,
+        dir: -1,
+        chasing: false,
+        stepTimer: 0
+      };
+      hgGoldenKeys = [
+        { x: 1075, y: 315, collected: false },
+        { x: 1730, y: 290, collected: false },
+        { x: 3450, y: 260, collected: false }
+      ];
+      hgKeysText.textContent = 'المفاتيح: 0 / 3';
+      hgStatusText.textContent = 'ابحث عن 3 مفاتيح واهرب من باب المدخل!';
+      hgEndOverlay.classList.add('hidden');
+      hgEndOverlay.classList.remove('flex');
+      hgDangerOverlay.style.opacity = '0';
+    }
+
+    // ---- Horror Game Audio Synthesis ----
+    function playFootstepSound(isGranny = false, vol = 0.06) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isGranny ? 'triangle' : 'sine';
+        const baseFreq = isGranny ? 75 + Math.random() * 20 : 120 + Math.random() * 45;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(35, now + 0.07);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.085);
+      } catch (e) {}
+    }
+
+    function playJumpSound() {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.12);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } catch (e) {}
+    }
+
+    function playKeyPickupSound() {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        [880, 1175, 1568].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.07, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.29);
+        });
+      } catch (e) {}
+    }
+
+    function playHeartbeatSound(intensity = 0.5) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        [0, 0.18].forEach((delay, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(idx === 0 ? 58 : 48, now + delay);
+          osc.frequency.exponentialRampToValueAtTime(28, now + delay + 0.14);
+          gain.gain.setValueAtTime(0.09 * intensity, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.16);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + 0.17);
+        });
+      } catch (e) {}
+    }
+
+    function resizeHorrorGameCanvas() {
+      const rect = hgCanvas.parentElement.getBoundingClientRect();
+      hgCanvas.width = Math.max(320, Math.floor(rect.width));
+      hgCanvas.height = Math.max(300, Math.floor(rect.height));
+    }
+
+    function launchHorrorGame() {
+      playHorrorScreech();
+      state.horrorGameMode = true;
+      calcView.classList.add('hidden');
+      graphView.classList.add('hidden');
+      hgView.classList.remove('hidden');
+      hgView.classList.add('flex');
+      resizeHorrorGameCanvas();
+      resetHorrorGameState();
+      startHorrorDrone();
+      hgLastTime = performance.now();
+      if (hgRafId) cancelAnimationFrame(hgRafId);
+      hgRafId = requestAnimationFrame(horrorGameLoop);
+    }
+
+    function closeHorrorGame() {
+      state.horrorGameMode = false;
+      stopHorrorDrone();
+      if (hgRafId) cancelAnimationFrame(hgRafId);
+      hgKeysPressed.left = false;
+      hgKeysPressed.right = false;
+      hgView.classList.add('hidden');
+      hgView.classList.remove('flex');
+      calcView.classList.remove('hidden');
+      state.expression = '';
+      updateDisplay();
+    }
+
+    function endHorrorGame(won) {
+      hgGameOver = true;
+      const icon = document.getElementById('hgEndIcon');
+      const title = document.getElementById('hgEndTitle');
+      const sub = document.getElementById('hgEndSub');
+      if (won) {
+        playKeyPickupSound();
+        icon.textContent = '🌅';
+        title.textContent = 'نجوت من المنزل!';
+        title.className = 'text-3xl sm:text-5xl font-extrabold text-emerald-400 mb-3';
+        sub.textContent = 'لقد جمعت المفاتيح الثلاثة وهربت من العجوز في الظلام... لن تنسى هذه الليلة أبداً.';
+      } else {
+        playHorrorScreech();
+        icon.textContent = '👁️';
+        title.textContent = 'أمسكت بك العجوز!';
+        title.className = 'text-3xl sm:text-5xl font-extrabold text-red-500 mb-3';
+        sub.textContent = 'صرخة تملأ المنزل المهجور... لقد انتهى الأمر.';
+      }
+      hgEndOverlay.classList.remove('hidden');
+      hgEndOverlay.classList.add('flex');
+    }
+
+    function toggleHide() {
+      if (hgGameOver || !state.horrorGameMode) return;
+      if (hgPlayer.hiding) {
+        hgPlayer.hiding = false;
+        playFootstepSound(false, 0.05);
+        hgStatusText.textContent = hgPlayer.keys >= 3 ? 'عد إلى باب المدخل الآن!' : 'أنت مكشوف! احذر من العجوز';
+        return;
+      }
+      const nearCloset = hgClosets.find(c => Math.abs((hgPlayer.x + hgPlayer.w / 2) - (c.x + c.w / 2)) < 46);
+      if (nearCloset) {
+        hgPlayer.hiding = true;
+        hgPlayer.vx = 0;
+        playFootstepSound(true, 0.04);
+        hgStatusText.textContent = 'أنت مختبئ داخل الخزانة... اصمت!';
+      } else {
+        showToast('اقترب من خزانة للاختباء (E)');
+      }
+    }
+
+    function doJump() {
+      if (hgGameOver || !state.horrorGameMode || hgPlayer.hiding) return;
+      if (hgPlayer.onGround) {
+        hgPlayer.vy = -13.2;
+        hgPlayer.onGround = false;
+        playJumpSound();
+      }
+    }
+
+    // Input listeners for Horror Game
+    window.addEventListener('keydown', (e) => {
+      if (!state.horrorGameMode) return;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') hgKeysPressed.left = true;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') hgKeysPressed.right = true;
+      if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Space') {
+        e.preventDefault();
+        doJump();
+      }
+      if (e.code === 'KeyE') toggleHide();
+      if (e.code === 'KeyF') {
+        hgFlashlightOn = !hgFlashlightOn;
+        playClickSound(400, 0.04);
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') hgKeysPressed.left = false;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') hgKeysPressed.right = false;
+    });
+
+    // Touch buttons
+    const bindHold = (id, key) => {
+      const el = document.getElementById(id);
+      const start = (e) => { e.preventDefault(); hgKeysPressed[key] = true; };
+      const end = (e) => { e.preventDefault(); hgKeysPressed[key] = false; };
+      el.addEventListener('pointerdown', start);
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointerleave', end);
+      el.addEventListener('pointercancel', end);
+    };
+    bindHold('hgLeftBtn', 'left');
+    bindHold('hgRightBtn', 'right');
+    document.getElementById('hgJumpBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); doJump(); });
+    document.getElementById('hgHideBtn').addEventListener('click', toggleHide);
+    document.getElementById('hgFlashlightBtn').addEventListener('click', () => {
+      hgFlashlightOn = !hgFlashlightOn;
+      playClickSound(420, 0.04);
+    });
+    document.getElementById('hgExitBtn').addEventListener('click', closeHorrorGame);
+    document.getElementById('hgEndExitBtn').addEventListener('click', closeHorrorGame);
+    document.getElementById('hgRestartBtn').addEventListener('click', resetHorrorGameState);
+    window.addEventListener('resize', () => {
+      if (state.horrorGameMode) resizeHorrorGameCanvas();
+    });
+
+    function updateHorrorGame(dt) {
+      if (hgGameOver) return;
+      const moveSpeed = 3.7;
+      if (!hgPlayer.hiding) {
+        if (hgKeysPressed.left) {
+          hgPlayer.vx = -moveSpeed;
+          hgPlayer.facing = -1;
+        } else if (hgKeysPressed.right) {
+          hgPlayer.vx = moveSpeed;
+          hgPlayer.facing = 1;
+        } else {
+          hgPlayer.vx *= 0.72;
+        }
+
+        hgPlayer.x = Math.max(20, Math.min(WORLD_WIDTH - hgPlayer.w - 20, hgPlayer.x + hgPlayer.vx));
+        const prevY = hgPlayer.y;
+        hgPlayer.vy += GRAVITY;
+        hgPlayer.y += hgPlayer.vy;
+        hgPlayer.onGround = false;
+
+        // Platform collisions (only when falling)
+        if (hgPlayer.vy >= 0) {
+          for (const p of hgPlatforms) {
+            if (
+              hgPlayer.x + hgPlayer.w > p.x &&
+              hgPlayer.x < p.x + p.w &&
+              prevY + hgPlayer.h <= p.y + 8 &&
+              hgPlayer.y + hgPlayer.h >= p.y
+            ) {
+              hgPlayer.y = p.y - hgPlayer.h;
+              hgPlayer.vy = 0;
+              hgPlayer.onGround = true;
+            }
+          }
+        }
+
+        // Main floor collision
+        if (hgPlayer.y + hgPlayer.h >= FLOOR_Y) {
+          if (!hgPlayer.onGround && hgPlayer.vy > 5) playFootstepSound(false, 0.09);
+          hgPlayer.y = FLOOR_Y - hgPlayer.h;
+          hgPlayer.vy = 0;
+          hgPlayer.onGround = true;
+        }
+
+        // Walking footsteps
+        if (hgPlayer.onGround && Math.abs(hgPlayer.vx) > 0.8) {
+          hgStepTimer -= dt;
+          if (hgStepTimer <= 0) {
+            playFootstepSound(false, 0.055);
+            hgStepTimer = 280;
+          }
+        }
+      }
+
+      // Update current room name
+      const room = hgRooms.find(r => hgPlayer.x >= r.x1 && hgPlayer.x < r.x2) || hgRooms[0];
+      hgRoomText.textContent = room.name;
+
+      // Key pickups
+      for (const k of hgGoldenKeys) {
+        if (!k.collected) {
+          const dist = Math.hypot((hgPlayer.x + hgPlayer.w / 2) - k.x, (hgPlayer.y + hgPlayer.h / 2) - k.y);
+          if (dist < 40) {
+            k.collected = true;
+            hgPlayer.keys++;
+            hgKeysText.textContent = `المفاتيح: ${hgPlayer.keys} / 3`;
+            playKeyPickupSound();
+            if (hgPlayer.keys >= 3) {
+              hgStatusText.textContent = 'معك كل المفاتيح! اهرب من باب المدخل (أقصى اليسار)';
+              showToast('تم جمع كل المفاتيح! أسرع لباب المدخل!');
+            } else {
+              hgStatusText.textContent = `حصلت على مفتاح! متبقي ${3 - hgPlayer.keys}`;
+            }
+          }
+        }
+      }
+
+      // Exit Door Win Check (x around 60-130)
+      if (hgPlayer.keys >= 3 && hgPlayer.x < 115 && hgPlayer.y > FLOOR_Y - 120) {
+        endHorrorGame(true);
+        return;
+      }
+
+      // Granny AI
+      const distToPlayer = Math.abs(hgGranny.x - hgPlayer.x);
+      const canSeePlayer = !hgPlayer.hiding && distToPlayer < 520;
+      if (canSeePlayer) {
+        if (!hgGranny.chasing) {
+          hgGranny.chasing = true;
+          playHorrorScreech();
+        }
+        hgGranny.dir = hgPlayer.x > hgGranny.x ? 1 : -1;
+      } else {
+        hgGranny.chasing = false;
+        if (hgGranny.x < 180) hgGranny.dir = 1;
+        if (hgGranny.x > WORLD_WIDTH - 140) hgGranny.dir = -1;
+      }
+
+      const gSpeed = hgGranny.chasing ? hgGranny.chaseSpeed : hgGranny.speed;
+      hgGranny.x += hgGranny.dir * gSpeed;
+
+      // Granny footsteps scaled by distance
+      hgGranny.stepTimer -= dt;
+      if (hgGranny.stepTimer <= 0 && distToPlayer < 750) {
+        const proximity = Math.max(0.05, 1 - distToPlayer / 750);
+        playFootstepSound(true, 0.1 * proximity);
+        hgGranny.stepTimer = hgGranny.chasing ? 320 : 540;
+      }
+
+      // Heartbeat & Danger Vignette
+      if (distToPlayer < 600) {
+        const intensity = Math.max(0, 1 - distToPlayer / 600);
+        hgDangerOverlay.style.opacity = String(intensity * 0.85);
+        hgHeartbeatTimer -= dt;
+        if (hgHeartbeatTimer <= 0) {
+          playHeartbeatSound(intensity);
+          hgHeartbeatTimer = Math.max(360, 950 - intensity * 560);
+        }
+      } else {
+        hgDangerOverlay.style.opacity = '0';
+      }
+
+      // Granny catches player
+      if (!hgPlayer.hiding && distToPlayer < 34 && Math.abs((hgPlayer.y + hgPlayer.h) - FLOOR_Y) < 42) {
+        endHorrorGame(false);
+        return;
+      }
+
+      // Smooth Camera Follow
+      const targetCam = hgPlayer.x - hgCanvas.width * 0.42;
+      hgCameraX += (targetCam - hgCameraX) * 0.12;
+      hgCameraX = Math.max(0, Math.min(WORLD_WIDTH - hgCanvas.width, hgCameraX));
+
+      // Subtle random light flicker
+      hgFlicker = Math.random() < 0.03 ? 0.65 : 1;
+    }
+
+    function drawHorrorGame(time) {
+      const w = hgCanvas.width;
+      const h = hgCanvas.height;
+      const yOffset = Math.max(0, (h - 560) / 2);
+
+      hgCtx.fillStyle = '#070405';
+      hgCtx.fillRect(0, 0, w, h);
+
+      hgCtx.save();
+      hgCtx.translate(-hgCameraX, yOffset);
+
+      // Draw Mansion Rooms (walls, wallpaper stripes, windows, paintings)
+      for (const r of hgRooms) {
+        hgCtx.fillStyle = r.wall;
+        hgCtx.fillRect(r.x1, CEILING_Y, r.x2 - r.x1, FLOOR_Y - CEILING_Y);
+
+        // Creepy vertical wallpaper stripes
+        hgCtx.fillStyle = 'rgba(0,0,0,0.2)';
+        for (let sx = r.x1; sx < r.x2; sx += 36) {
+          hgCtx.fillRect(sx, CEILING_Y, 8, FLOOR_Y - CEILING_Y);
+        }
+
+        // Room divider doorway arch
+        hgCtx.fillStyle = '#0c0807';
+        hgCtx.fillRect(r.x2 - 8, CEILING_Y, 16, FLOOR_Y - CEILING_Y - 125);
+
+        // Wooden Floor
+        hgCtx.fillStyle = r.floor;
+        hgCtx.fillRect(r.x1, FLOOR_Y, r.x2 - r.x1, 140);
+        hgCtx.strokeStyle = 'rgba(0,0,0,0.45)';
+        hgCtx.lineWidth = 2;
+        for (let fx = r.x1; fx < r.x2; fx += 64) {
+          hgCtx.beginPath();
+          hgCtx.moveTo(fx, FLOOR_Y);
+          hgCtx.lineTo(fx, FLOOR_Y + 90);
+          hgCtx.stroke();
+        }
+
+        // Haunted Window with moonlight
+        const wx = r.x1 + 210;
+        hgCtx.fillStyle = '#0f172a';
+        hgCtx.fillRect(wx, CEILING_Y + 65, 86, 120);
+        hgCtx.strokeStyle = '#3f2e21';
+        hgCtx.lineWidth = 6;
+        hgCtx.strokeRect(wx, CEILING_Y + 65, 86, 120);
+        hgCtx.beginPath();
+        hgCtx.moveTo(wx + 43, CEILING_Y + 65);
+        hgCtx.lineTo(wx + 43, CEILING_Y + 185);
+        hgCtx.moveTo(wx, CEILING_Y + 125);
+        hgCtx.lineTo(wx + 86, CEILING_Y + 125);
+        hgCtx.stroke();
+
+        // Hanging flickering bulb
+        const bx = (r.x1 + r.x2) / 2;
+        hgCtx.strokeStyle = '#111';
+        hgCtx.lineWidth = 2;
+        hgCtx.beginPath();
+        hgCtx.moveTo(bx, CEILING_Y);
+        hgCtx.lineTo(bx, CEILING_Y + 55);
+        hgCtx.stroke();
+        hgCtx.fillStyle = `rgba(254, 240, 138, ${0.45 * hgFlicker})`;
+        hgCtx.beginPath();
+        hgCtx.arc(bx, CEILING_Y + 58, 7, 0, Math.PI * 2);
+        hgCtx.fill();
+
+        // Spooky Painting
+        const px = r.x1 + 410;
+        hgCtx.fillStyle = '#291c14';
+        hgCtx.fillRect(px, CEILING_Y + 95, 72, 92);
+        hgCtx.fillStyle = '#1a0f12';
+        hgCtx.fillRect(px + 6, CEILING_Y + 101, 60, 80);
+        // Glowing red eyes in painting
+        hgCtx.fillStyle = 'rgba(220,38,38,0.65)';
+        hgCtx.fillRect(px + 24, CEILING_Y + 128, 4, 4);
+        hgCtx.fillRect(px + 42, CEILING_Y + 128, 4, 4);
+      }
+
+      // Main Exit Door (Far Left)
+      hgCtx.fillStyle = hgPlayer.keys >= 3 ? '#15803d' : '#451a03';
+      hgCtx.fillRect(38, FLOOR_Y - 122, 68, 122);
+      hgCtx.strokeStyle = hgPlayer.keys >= 3 ? '#4ade80' : '#92400e';
+      hgCtx.lineWidth = 4;
+      hgCtx.strokeRect(38, FLOOR_Y - 122, 68, 122);
+      hgCtx.fillStyle = '#fef08a';
+      hgCtx.beginPath();
+      hgCtx.arc(92, FLOOR_Y - 60, 5, 0, Math.PI * 2);
+      hgCtx.fill();
+
+      // Draw Hiding Closets
+      for (const c of hgClosets) {
+        hgCtx.fillStyle = '#2b1b12';
+        hgCtx.fillRect(c.x, FLOOR_Y - c.h, c.w, c.h);
+        hgCtx.strokeStyle = '#5c3c28';
+        hgCtx.lineWidth = 3;
+        hgCtx.strokeRect(c.x, FLOOR_Y - c.h, c.w, c.h);
+        hgCtx.beginPath();
+        hgCtx.moveTo(c.x + c.w / 2, FLOOR_Y - c.h);
+        hgCtx.lineTo(c.x + c.w / 2, FLOOR_Y);
+        hgCtx.stroke();
+        // Hint text when player is near
+        if (!hgPlayer.hiding && Math.abs((hgPlayer.x + hgPlayer.w / 2) - (c.x + c.w / 2)) < 52) {
+          hgCtx.fillStyle = '#e9d5ff';
+          hgCtx.font = 'bold 12px Cairo, sans-serif';
+          hgCtx.textAlign = 'center';
+          hgCtx.fillText('اضغط E للاختباء', c.x + c.w / 2, FLOOR_Y - c.h - 10);
+        }
+      }
+
+      // Draw Platforms (Furniture)
+      for (const p of hgPlatforms) {
+        hgCtx.fillStyle = '#3f2718';
+        hgCtx.fillRect(p.x, p.y, p.w, p.h);
+        hgCtx.fillStyle = '#24150c';
+        hgCtx.fillRect(p.x + 8, p.y + p.h, 8, FLOOR_Y - (p.y + p.h));
+        hgCtx.fillRect(p.x + p.w - 16, p.y + p.h, 8, FLOOR_Y - (p.y + p.h));
+      }
+
+      // Draw Golden Keys
+      for (const k of hgGoldenKeys) {
+        if (k.collected) continue;
+        const bob = Math.sin(time / 250) * 5;
+        hgCtx.save();
+        hgCtx.shadowColor = '#facc15';
+        hgCtx.shadowBlur = 18;
+        hgCtx.fillStyle = '#facc15';
+        hgCtx.beginPath();
+        hgCtx.arc(k.x, k.y + bob, 9, 0, Math.PI * 2);
+        hgCtx.fill();
+        hgCtx.fillRect(k.x + 6, k.y + bob - 2, 16, 4);
+        hgCtx.fillRect(k.x + 16, k.y + bob + 2, 3, 5);
+        hgCtx.restore();
+      }
+
+      // Draw Player
+      if (!hgPlayer.hiding) {
+        hgCtx.fillStyle = '#0ea5e9';
+        hgCtx.fillRect(hgPlayer.x, hgPlayer.y + 18, hgPlayer.w, hgPlayer.h - 18);
+        hgCtx.fillStyle = '#fde68a';
+        hgCtx.beginPath();
+        hgCtx.arc(hgPlayer.x + hgPlayer.w / 2, hgPlayer.y + 11, 11, 0, Math.PI * 2);
+        hgCtx.fill();
+        // Eye facing direction
+        hgCtx.fillStyle = '#0f172a';
+        hgCtx.fillRect(hgPlayer.x + (hgPlayer.facing > 0 ? 18 : 6), hgPlayer.y + 8, 4, 4);
+      }
+
+      // Draw Creepy Granny
+      const gx = hgGranny.x;
+      const gy = hgGranny.y;
+      hgCtx.save();
+      hgCtx.fillStyle = '#27272a'; // tattered dress
+      hgCtx.beginPath();
+      hgCtx.moveTo(gx + 18, gy + 16);
+      hgCtx.lineTo(gx + 40, gy + 68);
+      hgCtx.lineTo(gx - 4, gy + 68);
+      hgCtx.closePath();
+      hgCtx.fill();
+      // Pale face
+      hgCtx.fillStyle = '#d4d4d8';
+      hgCtx.beginPath();
+      hgCtx.arc(gx + 18, gy + 14, 13, 0, Math.PI * 2);
+      hgCtx.fill();
+      // Glowing red eyes
+      hgCtx.fillStyle = '#ff1a1a';
+      hgCtx.shadowColor = '#ff0000';
+      hgCtx.shadowBlur = 12;
+      hgCtx.beginPath();
+      hgCtx.arc(gx + (hgGranny.dir > 0 ? 22 : 13), gy + 12, 3, 0, Math.PI * 2);
+      hgCtx.fill();
+      // Bat / Cane weapon
+      hgCtx.shadowBlur = 0;
+      hgCtx.strokeStyle = '#78350f';
+      hgCtx.lineWidth = 5;
+      hgCtx.beginPath();
+      hgCtx.moveTo(gx + 18, gy + 38);
+      hgCtx.lineTo(gx + (hgGranny.dir > 0 ? 44 : -8), gy + 24);
+      hgCtx.stroke();
+      hgCtx.restore();
+
+      hgCtx.restore();
+
+      // Dynamic Flashlight / Darkness Mask
+      const pxScreen = hgPlayer.x + hgPlayer.w / 2 - hgCameraX;
+      const pyScreen = hgPlayer.y + hgPlayer.h / 2 + yOffset;
+      const grad = hgCtx.createRadialGradient(
+        pxScreen, pyScreen, hgFlashlightOn ? 70 : 25,
+        pxScreen, pyScreen, hgFlashlightOn ? 360 * hgFlicker : 120
+      );
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0.0)');
+      grad.addColorStop(0.55, 'rgba(5, 2, 3, 0.45)');
+      grad.addColorStop(1, 'rgba(2, 1, 2, 0.94)');
+      hgCtx.fillStyle = grad;
+      hgCtx.fillRect(0, 0, w, h);
+    }
+
+    function horrorGameLoop(time) {
+      if (!state.horrorGameMode) return;
+      const dt = Math.min(50, time - hgLastTime);
+      hgLastTime = time;
+      updateHorrorGame(dt);
+      drawHorrorGame(time);
+      hgRafId = requestAnimationFrame(horrorGameLoop);
+    }
+
+    // Init
+    updateDisplay();
+    renderHistory();
+  </script>
+</body>
+</html>
